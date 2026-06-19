@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚔️ Price War</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">⚔️ Price War</span>
+      <span class="crumbs"><a href="../../../index.html">← All games</a> · Session 3</span>
+    </div>
+
+    <div class="panel">
+      <h2>Set your price. The rival reacts.</h2>
+      <p class="muted">You and one rival sell near-identical products. Each round you pick a price.
+      Lower prices win more market share but thinner margins. Your rival follows a hidden strategy —
+      figure it out, and decide whether to <strong>compete</strong> or <strong>tacitly cooperate</strong>.</p>
+
+      <div class="row">
+        <div class="col">
+          <div id="priceSlider"></div>
+          <div class="center" style="margin-top:10px">
+            <button class="btn primary" id="playBtn">Set price for this round ▶</button>
+            <button class="btn ghost" id="resetBtn">↺ Reset</button>
+          </div>
+          <hr class="sep" />
+          <div class="row center">
+            <div class="col">
+              <div class="score-badge"><span class="num" id="youTotal">0</span><span class="lbl">Your profit</span></div>
+            </div>
+            <div class="col">
+              <div class="score-badge"><span class="num" id="rivalTotal">0</span><span class="lbl">Rival profit</span></div>
+            </div>
+          </div>
+          <p class="note center" id="roundInfo" style="margin-top:12px"></p>
+        </div>
+        <div class="col">
+          <canvas id="chart" style="width:100%;height:280px"></canvas>
+          <p class="note center">Cumulative profit by round</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🤖 Rival strategy</h2>
+      <p class="muted">Pick who you're up against, then reset.</p>
+      <div id="opponentPicker"></div>
+      <p class="note" id="opponentDesc"></p>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

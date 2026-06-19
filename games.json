@@ -1,0 +1,77 @@
+{
+  "_comment": "Drives the hub landing page. To add a game: add an entry under the right session's 'games' array. type = simulation | framework | quiz. status 'planned' shows as coming-soon (omit 'path').",
+  "sessions": [
+    {
+      "number": 2,
+      "title": "Competitive analysis: the traditional view",
+      "games": [
+        {
+          "title": "Five Forces Analyzer",
+          "emoji": "🎯",
+          "type": "framework",
+          "description": "Tune the five competitive forces and watch industry attractiveness shift in real time.",
+          "path": "sessions/session-02-competitive-analysis/five-forces/index.html",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Competitive dynamics",
+      "games": [
+        {
+          "title": "Price War",
+          "emoji": "⚔️",
+          "type": "simulation",
+          "description": "Set your price each round against a reactive rival. Cooperate, defect, or play tit-for-tat.",
+          "path": "sessions/session-03-competitive-dynamics/price-war/index.html",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Resources and capabilities",
+      "games": [
+        {
+          "title": "VRIO Scenarios",
+          "emoji": "🧠",
+          "type": "quiz",
+          "description": "Decide whether each resource is Valuable, Rare, Inimitable and Organised — and what edge it yields.",
+          "path": "sessions/session-04-resources-capabilities/vrio-quiz/index.html",
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Cost-based competitive advantage and differentiation",
+      "games": []
+    },
+    {
+      "number": 6,
+      "title": "Vertical integration and diversification",
+      "games": []
+    },
+    {
+      "number": 7,
+      "title": "Mergers, acquisitions and alliances",
+      "games": []
+    },
+    {
+      "number": 8,
+      "title": "Strategies for internationalisation",
+      "games": []
+    },
+    {
+      "number": 9,
+      "title": "Digital strategy",
+      "games": []
+    },
+    {
+      "number": 10,
+      "title": "Strategy in uncertain environments",
+      "games": []
+    }
+  ]
+}

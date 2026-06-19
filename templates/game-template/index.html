@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎲 New Game</title>
+  <!-- Depth note: this template assumes the game lives at
+       sessions/session-XX-name/your-game/ — i.e. three levels deep.
+       That's why the asset paths use ../../../ . Adjust if your folder is nested differently. -->
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">🎲 New Game</span>
+      <span class="crumbs"><a href="../../../index.html">← All games</a> · Session XX</span>
+    </div>
+
+    <div class="panel">
+      <h2>Game title</h2>
+      <p class="muted">One-line description of what the player does and learns.</p>
+
+      <!-- Build your UI here. Handy shared classes:
+           .row/.col layout · .slider-field · .score-badge · .q-option · .btn .primary -->
+      <div id="app"></div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
