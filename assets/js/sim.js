@@ -8,6 +8,8 @@
      import { LineChart, clamp } from "../../../assets/js/sim.js";
    ============================================================ */
 
+import { cssVar } from "./ui.js";
+
 export const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 export const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -52,6 +54,11 @@ export class LineChart {
     const pad = { l: 48, r: 14, t: 16, b: 26 };
     ctx.clearRect(0, 0, w, h);
 
+    // theme-derived colours so the chart reads on any background
+    const axisColor = cssVar("--rule") || "#c7ccc2";
+    const labelColor = cssVar("--muted") || "#6c7178";
+    const inkColor = cssVar("--ink") || "#15191e";
+
     const all = this.data.flat();
     const max = Math.max(1, ...all);
     const min = Math.min(0, ...all);
@@ -61,19 +68,19 @@ export class LineChart {
     const y = (v) => pad.t + (1 - (v - min) / (max - min || 1)) * (h - pad.t - pad.b);
 
     // axes + zero line
-    ctx.strokeStyle = "rgba(255,255,255,.12)";
+    ctx.strokeStyle = axisColor;
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
     if (min < 0) {
-      ctx.strokeStyle = "rgba(255,255,255,.22)";
+      ctx.strokeStyle = labelColor;
       ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(pad.l, y(0)); ctx.lineTo(w - pad.r, y(0)); ctx.stroke();
       ctx.setLineDash([]);
     }
 
     // y labels
-    ctx.fillStyle = "#9aa7c4";
-    ctx.font = "11px -apple-system, sans-serif";
+    ctx.fillStyle = labelColor;
+    ctx.font = "11px 'IBM Plex Mono', ui-monospace, monospace";
     ctx.textAlign = "right";
     ctx.fillText(Math.round(max).toString(), pad.l - 6, y(max) + 4);
     ctx.fillText(Math.round(min).toString(), pad.l - 6, y(min) + 4);
@@ -98,7 +105,7 @@ export class LineChart {
     this.series.forEach((s) => {
       ctx.fillStyle = s.color;
       ctx.fillRect(lx, pad.t - 2, 10, 10);
-      ctx.fillStyle = "#e8edf7";
+      ctx.fillStyle = inkColor;
       ctx.fillText(s.name, lx + 14, pad.t + 7);
       lx += ctx.measureText(s.name).width + 40;
     });

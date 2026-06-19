@@ -4,7 +4,7 @@
    the average price rises. Profit = (price - cost) * quantity.
    The rival follows a selectable strategy so the player can feel out move/countermove. */
 
-import { $, el, slider } from "../../../assets/js/ui.js";
+import { $, el, slider, cssVar } from "../../../assets/js/ui.js";
 import { clamp, LineChart } from "../../../assets/js/sim.js";
 
 const COST = 5;        // marginal cost (£)
@@ -46,8 +46,8 @@ let youTotal = 0, rivalTotal = 0;
 
 const chart = new LineChart($("#chart"), {
   series: [
-    { name: "You", color: "#5b8cff" },
-    { name: "Rival", color: "#f87171" },
+    { name: "You", color: cssVar("--quiz") || "#2d4bc4" },
+    { name: "Rival", color: cssVar("--simulation") || "#c8431f" },
   ],
 });
 

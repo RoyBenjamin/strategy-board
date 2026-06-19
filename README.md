@@ -93,12 +93,26 @@ Host the playground for free so anyone can play via a link:
 
 ---
 
+## 🎨 Design — "The Strategy Board"
+
+The visual identity treats strategy's own native artifact — the **grid** (2×2 matrices, payoff
+tables) — as the system. A cool drafting-paper field with a faint graph grid, sessions laid out as
+**coordinates** (S02…S10), and a hero **2×2 payoff matrix** that argues why playing beats reading.
+
+- **Palette:** drafting paper + blue-black ink + three print spot colours that encode game type —
+  🟢 viridian = framework, 🔴 vermilion = simulation, 🔵 cobalt = quiz.
+- **Type:** `Archivo` (display) · `Newsreader` (prose) · `IBM Plex Mono` (coordinates / data).
+- Full system + tokens documented in **[docs/DESIGN.md](docs/DESIGN.md)** (§ Visual identity).
+
 ## 🛠️ Tech notes
 
-- Vanilla **HTML + CSS + ES modules**. No dependencies, no toolchain.
-- The only "engine" code lives in `assets/js/`: `ui.js` (DOM/sliders), `sim.js` (maths + a tiny
-  canvas `LineChart`), `quiz.js` (scenario engine).
-- Works in any modern browser; mobile-friendly layout.
+- Vanilla **HTML + CSS + ES modules**. No build step, no framework.
+- One CDN call: web fonts via Google Fonts (`@import` in `theme.css`); everything falls back to
+  system fonts offline.
+- "Engine" code lives in `assets/js/`: `ui.js` (DOM/sliders), `sim.js` (maths + a theme-aware canvas
+  `LineChart`), `quiz.js` (scenario engine). Game colours derive from CSS variables, so retheming is
+  a one-file change.
+- Responsive to mobile, visible keyboard focus, `prefers-reduced-motion` respected.
 
 ---
 

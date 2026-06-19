@@ -31,15 +31,16 @@ export function fmt(n, { money = false, dp = 0 } = {}) {
   return money ? "£" + s : s;
 }
 
-/** Map a 0..100 score to a traffic-light colour (CSS var values). */
-export function scoreColor(pct) {
-  if (pct >= 66) return getCss("--good");
-  if (pct >= 33) return getCss("--warn");
-  return getCss("--bad");
+/** Read a CSS custom property off :root (e.g. cssVar("--ink")). */
+export function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888";
 }
 
-function getCss(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888";
+/** Map a 0..100 score to a traffic-light colour (CSS var values). */
+export function scoreColor(pct) {
+  if (pct >= 66) return cssVar("--good");
+  if (pct >= 33) return cssVar("--warn");
+  return cssVar("--bad");
 }
 
 /**

@@ -1,11 +1,12 @@
 /* ============================================================
-   hub.js — renders the landing page from games.json.
-   Add a game = add an entry to games.json. No HTML editing.
+   hub.js — renders "the board" from games.json.
+   Each session is a coordinate row (S2 … S10); each game is a
+   type-coded play card. Add a game = add an entry to games.json.
    ============================================================ */
 
 import { el } from "./ui.js";
 
-const TYPE_LABEL = { simulation: "Simulation", framework: "Framework", quiz: "Quiz", soon: "Coming soon" };
+const TYPE_LABEL = { simulation: "Simulation", framework: "Framework", quiz: "Quiz" };
 
 async function main() {
   const mount = document.querySelector("#hub");
@@ -16,10 +17,9 @@ async function main() {
   } catch (err) {
     mount.appendChild(
       el("div", { class: "panel" }, [
-        el("h2", {}, ["⚠️ Couldn't load games.json"]),
+        el("h2", {}, ["Couldn't load the board"]),
         el("p", { class: "muted" }, [
-          "If you opened this file directly (file://), your browser may block fetch. ",
-          "Run a local server instead — e.g. ",
+          "games.json didn't load. If you opened this file directly, run a local server — ",
           el("span", { class: "kbd" }, ["python3 -m http.server"]),
           " — then open http://localhost:8000",
         ]),
@@ -30,43 +30,60 @@ async function main() {
   }
 
   data.sessions.forEach((session) => {
-    const group = el("section", { class: "session-group" });
-    group.appendChild(el("h2", {}, [`Session ${session.number} · ${session.title}`]));
+    const coord = el("div", { class: "session__coord" }, [
+      el("span", { class: "s" }, ["S"]),
+      String(session.number).padStart(2, "0"),
+    ]);
 
-    const cards = el("div", { class: "cards" });
-    (session.games || []).forEach((g) => cards.appendChild(gameCard(g)));
-    if (!session.games || session.games.length === 0) {
-      cards.appendChild(comingSoonCard(session));
-    }
-    group.appendChild(cards);
-    mount.appendChild(group);
+    const plays = el("div", { class: "session__plays" });
+    const games = session.games || [];
+    if (games.length) games.forEach((g) => plays.appendChild(gameCard(g)));
+    else plays.appendChild(comingSoonCard(session));
+
+    const body = el("div", {}, [
+      el("h3", { class: "session__title" }, [session.title]),
+      plays,
+    ]);
+
+    mount.appendChild(el("section", { class: "session" }, [coord, body]));
   });
 }
 
 function gameCard(g) {
   const playable = g.status !== "planned" && g.path;
-  const card = el("div", { class: "card " + (playable ? "playable" : "soon") });
-  card.appendChild(el("div", { class: "emoji" }, [g.emoji || "🎲"]));
+  const type = g.type || "";
+  const card = el("article", { class: `card ${type} ${playable ? "playable" : "soon"}` });
+
+  card.appendChild(
+    el("div", { class: "card__top" }, [
+      el("span", { class: "card__type" }, [TYPE_LABEL[type] || "Game"]),
+      el("span", { class: "card__icon" }, [g.emoji || "🎲"]),
+    ])
+  );
   card.appendChild(el("h3", {}, [g.title]));
   card.appendChild(el("p", {}, [g.description || ""]));
 
-  const tag = el("span", { class: "tag " + (g.type || "soon") }, [TYPE_LABEL[g.type] || "Game"]);
-  const foot = el("div", { class: "foot" }, [tag]);
+  const foot = el("div", { class: "card__foot" });
   if (playable) {
-    foot.appendChild(el("a", { class: "btn primary", href: g.path }, ["Play ▶"]));
+    foot.appendChild(el("a", { class: "btn primary", href: g.path }, ["Play →"]));
   } else {
-    foot.appendChild(el("span", { class: "tag soon" }, ["Planned"]));
+    foot.appendChild(el("span", { class: "pill-soon" }, ["Planned"]));
   }
   card.appendChild(foot);
   return card;
 }
 
 function comingSoonCard(session) {
-  const card = el("div", { class: "card soon" });
-  card.appendChild(el("div", { class: "emoji" }, ["🚧"]));
-  card.appendChild(el("h3", {}, ["Game coming soon"]));
-  card.appendChild(el("p", {}, [`A game for "${session.title}" is on the roadmap.`]));
-  card.appendChild(el("div", { class: "foot" }, [el("span", { class: "tag soon" }, ["Planned"])]));
+  const card = el("article", { class: "card soon" });
+  card.appendChild(
+    el("div", { class: "card__top" }, [
+      el("span", { class: "card__type" }, ["On the roadmap"]),
+      el("span", { class: "card__icon" }, ["🚧"]),
+    ])
+  );
+  card.appendChild(el("h3", {}, ["Game to come"]));
+  card.appendChild(el("p", {}, [`A game for "${session.title}" is planned — see its SPEC.md.`]));
+  card.appendChild(el("div", { class: "card__foot" }, [el("span", { class: "pill-soon" }, ["Planned"])]));
   return card;
 }
 

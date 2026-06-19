@@ -2,6 +2,29 @@
 
 How the playground fits together, so every game stays consistent and easy to add.
 
+## Visual identity — "The Strategy Board"
+The look is grounded in strategy's own native artifact: the **grid** (2×2 matrices, payoff tables).
+Everything sits on a cool drafting-paper field with a faint graph grid; sessions are **coordinates**
+(S02…S10) in a left gutter; the hub hero is a 2×2 payoff matrix that argues the playground's thesis.
+
+All design tokens are CSS custom properties at the top of `assets/css/theme.css` — restyle there, not
+in components.
+
+- **Palette:** `--paper` (drafting paper, deliberately cool — not cream), `--ink` (blue-black),
+  `--rule` (hairlines). Three **print spot colours encode game type** and are reused everywhere
+  (card top-edge, type label, breadcrumb): `--framework` (viridian), `--simulation` (vermilion),
+  `--quiz` (cobalt). Analytic readouts use `--good/--warn/--bad`.
+- **Type:** `--display` = Archivo (heavy grotesque, headings/wordmark) · `--prose` = Newsreader
+  (serif body & quiz text) · `--mono` = IBM Plex Mono (coordinates, labels, scores, buttons).
+  Loaded once via `@import` in `theme.css`, with system fallbacks.
+- **Signature:** the hero payoff matrix (`.payoff` in `index.html`). Spend boldness here; keep the
+  rest quiet (hairline rules, ~3px radius, ink buttons).
+- **Theme-aware canvas:** `sim.js` `LineChart` reads `--rule/--muted/--ink` via `cssVar()`, and games
+  pass series colours from CSS vars — so the charts/scores follow the palette automatically.
+
+To keep a new game on-brand, lean on the shared classes (`.panel`, `.score-badge`, `.slider-field`,
+`.q-option`, `.btn`) and the `--mono` voice for any labels/numbers.
+
 ## Principles
 - **Zero build, zero framework.** Plain HTML + CSS + ES modules. No npm, no bundler. A game is just
   static files you can open in a browser or host on GitHub Pages.

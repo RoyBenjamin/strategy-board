@@ -3,26 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎓 Strategy Games Playground</title>
+  <title>Strategy Board — a playground for the GMBA Strategy module</title>
+  <meta name="description" content="Small, playable games for learning strategy frameworks — one shelf per GMBA Strategy session." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
 <body>
-  <header class="site-header">
+  <header class="hero">
     <div class="wrap">
-      <h1>🎓 Strategy Games Playground</h1>
-      <p>Bite-sized, playable games for the GMBA Strategy module — one shelf per session.
-         Pick a game and learn a framework by doing.</p>
+      <div class="hero__inner">
+        <div>
+          <span class="hero__eyebrow eyebrow">Imperial GMBA · Strategy · Sessions 02–10</span>
+          <h1>Strategy<br /><span class="rule-word">by playing it</span></h1>
+          <p class="hero__thesis">A board of small games for the Strategy module. Pick a session,
+            play the framework, keep the intuition.</p>
+          <p class="hero__meta mono">9 sessions · 3 games playable</p>
+        </div>
+
+        <!-- Signature: a 2x2 that argues why a playground beats reading -->
+        <figure class="payoff" aria-label="A 2 by 2: strategy sticks when you play it actively, not when you read passively.">
+          <span class="payoff__ylab">Memorable&nbsp;↑</span>
+          <div class="payoff__cells">
+            <div class="cell">
+              <span class="cell__k">Watch · sticks</span>
+              <span class="cell__v">A great lecture</span>
+            </div>
+            <div class="cell cell--win">
+              <span class="cell__k">Decide · sticks</span>
+              <span class="cell__v">Playing it</span>
+              <span class="here">You are here</span>
+            </div>
+            <div class="cell">
+              <span class="cell__k">Watch · fades</span>
+              <span class="cell__v">Skimming slides</span>
+            </div>
+            <div class="cell">
+              <span class="cell__k">Decide · fades</span>
+              <span class="cell__v">Cramming</span>
+            </div>
+          </div>
+          <span class="payoff__xlab">Passive&nbsp;→&nbsp;Active</span>
+        </figure>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
+    <div class="board-rule">
+      <h2>The board</h2>
+      <p class="note">Session · Topic · Play</p>
+    </div>
     <div id="hub"></div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      Built for Imperial College GMBA · Strategy · made with ☕ and game theory
-    </div>
+  <footer class="site-footer wrap">
+    <span>Strategy Board · Imperial College GMBA</span>
+    <span>Built with grid paper &amp; game theory</span>
   </footer>
 
   <script type="module" src="assets/js/hub.js"></script>
