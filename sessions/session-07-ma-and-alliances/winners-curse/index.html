@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚔️ Winner's Curse</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <style>
+    .deal {
+      border: 1.5px solid var(--ink); border-radius: var(--radius);
+      background: var(--paper-3); padding: 18px; margin-bottom: 16px;
+    }
+    .deal__row { display: flex; flex-wrap: wrap; gap: 18px 26px; align-items: baseline; }
+    .stat-k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: block; }
+    .stat-v { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.1; }
+    .reveal {
+      margin-top: 14px; padding: 14px 16px; border-radius: var(--radius);
+      border: 1px solid var(--rule); border-left-width: 4px; background: var(--paper-2);
+      min-height: 26px;
+    }
+    .reveal.good { border-left-color: var(--good); }
+    .reveal.bad  { border-left-color: var(--bad); }
+    .reveal.flat { border-left-color: var(--muted); }
+    .cursed {
+      display: inline-block; transform: rotate(-7deg);
+      border: 3px solid var(--bad); color: var(--bad);
+      font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: 0.06em;
+      padding: 2px 12px; border-radius: 4px; margin-right: 10px;
+    }
+    .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .ribbon {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--simulation); border: 1px solid var(--simulation); border-radius: 2px; padding: 3px 8px;
+    }
+  </style>
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">⚔️ Winner's Curse</span>
+      <span class="crumbs"><a href="../../../index.html">← Board</a> · S07 · Simulation</span>
+    </div>
+
+    <div class="panel">
+      <h2>Contestants' Row: bid for the takeover target</h2>
+      <p class="muted">Each round a target's <strong>true value is hidden</strong>. You get a noisy
+      <strong>estimate</strong>, the synergy type, and how many <strong>rival bidders</strong> you're up against.
+      Set your bid as a % of your estimate. Highest bid wins and pays its bid — but the winner is usually whoever
+      <em>most over-estimated</em> the target. That's the <strong>winner's curse</strong>. Bid below your estimate,
+      walk from hot auctions, and <strong>ally</strong> when value is uncertain.</p>
+
+      <div class="row">
+        <div class="col">
+          <div class="deal" id="deal"></div>
+          <div id="bidSlider"></div>
+          <div class="acts" id="acts"></div>
+          <div class="reveal flat" id="reveal">Set your bid, then choose how to play this target.</div>
+          <p class="note" id="progress" style="margin-top:12px"></p>
+        </div>
+        <div class="col">
+          <canvas id="chart" style="width:100%;height:240px"></canvas>
+          <p class="note center">Cumulative acquirer value (V − price) by round</p>
+          <hr class="sep" />
+          <div class="row center">
+            <div class="col"><div class="score-badge"><span class="num" id="totalVal">0</span><span class="lbl">Acquirer value</span></div></div>
+            <div class="col"><div class="score-badge"><span class="num" id="winRate">—</span><span class="lbl">Win rate</span></div></div>
+            <div class="col"><div class="score-badge"><span class="num" id="avgOver">—</span><span class="lbl">Avg overpay</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🎓 What you just learned</h2>
+      <p class="muted"><strong>Framework — the winner's curse in M&amp;A (common-value auctions), and acquire-vs-ally.</strong>
+      When several bidders chase the same target on noisy estimates, the one who wins is typically the one who
+      over-estimated the most — so <em>winning the auction</em> and <em>overpaying</em> are the same event. The discipline
+      is to <strong>shade your bid below your estimate</strong>, and shade <em>further</em> as the number of rivals grows.
+      Winning every deal is a red flag, not a trophy.</p>
+      <p class="muted">It's why so many acquisitions destroy value for the acquirer — ex-ante overpayment plus ex-post
+      integration drag, the <strong>Daimler–Chrysler</strong> story, and the fight over whether
+      <strong>Microsoft overpaid for Activision</strong>. When synergies are uncertain or relationship-specific, an
+      <strong>alliance</strong> often beats an acquisition: you capture part of the upside without betting the firm on
+      a price you can't yet justify. Discipline — and knowing when to ally — is where acquirer value actually comes from.</p>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

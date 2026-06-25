@@ -46,32 +46,86 @@
     {
       "number": 5,
       "title": "Cost-based competitive advantage and differentiation",
-      "games": []
+      "games": [
+        {
+          "title": "Margin Invaders",
+          "emoji": "👾",
+          "type": "simulation",
+          "description": "Defend your WTP–cost gap against waves of low-cost and premium entrants — commit to a position or get squeezed.",
+          "path": "sessions/session-05-cost-and-differentiation/margin-invaders/index.html",
+          "status": "ready"
+        }
+      ]
     },
     {
       "number": 6,
       "title": "Vertical integration and diversification",
-      "games": []
+      "games": [
+        {
+          "title": "Portfolio Tetris",
+          "emoji": "🧱",
+          "type": "framework",
+          "description": "Drop businesses into your portfolio — only well-fitting, parent-advantaged pieces clear; sprawl tops you out.",
+          "path": "sessions/session-06-integration-diversification/portfolio-tetris/index.html",
+          "status": "ready"
+        }
+      ]
     },
     {
       "number": 7,
       "title": "Mergers, acquisitions and alliances",
-      "games": []
+      "games": [
+        {
+          "title": "Winner's Curse",
+          "emoji": "⚔️",
+          "type": "simulation",
+          "description": "Bid for takeover targets against rivals — overpay and you're cursed; sometimes you should ally instead.",
+          "path": "sessions/session-07-ma-and-alliances/winners-curse/index.html",
+          "status": "ready"
+        }
+      ]
     },
     {
       "number": 8,
       "title": "Strategies for internationalisation",
-      "games": []
+      "games": [
+        {
+          "title": "Trade Routes",
+          "emoji": "🐸",
+          "type": "framework",
+          "description": "Cross the barriers into foreign markets — match strategy, entry mode and timing or get squashed.",
+          "path": "sessions/session-08-internationalisation/trade-routes/index.html",
+          "status": "ready"
+        }
+      ]
     },
     {
       "number": 9,
       "title": "Digital strategy",
-      "games": []
+      "games": [
+        {
+          "title": "Platform Pac-Maze",
+          "emoji": "🟡",
+          "type": "simulation",
+          "description": "Grow a connected network of users, capture the value, and pivot to fend off disruptors before they erode it.",
+          "path": "sessions/session-09-digital-strategy/platform-pac-maze/index.html",
+          "status": "ready"
+        }
+      ]
     },
     {
       "number": 10,
       "title": "Strategy in uncertain environments",
-      "games": []
+      "games": [
+        {
+          "title": "Scenario Storm",
+          "emoji": "☄️",
+          "type": "simulation",
+          "description": "Diagnose the environment, pick the matching strategy style, and survive a storm of uncertain shocks.",
+          "path": "sessions/session-10-uncertain-environments/scenario-storm/index.html",
+          "status": "ready"
+        }
+      ]
     }
   ]
 }

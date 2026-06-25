@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧱 Portfolio Tetris</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <style>
+    #screen {
+      display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; max-height: 76vh;
+      background: var(--paper-3); border: 1.5px solid var(--ink); border-radius: var(--radius);
+      touch-action: none;
+    }
+    .arcade-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+    .arcade-bar .spacer { flex: 1; }
+    .legend { margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.9; }
+    .legend .kbd { margin: 0 1px; }
+  </style>
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">🧱 Portfolio Tetris</span>
+      <span class="crumbs"><a href="../../../index.html">← Board</a> · S06 · Framework</span>
+    </div>
+
+    <div class="panel">
+      <h2>Build a portfolio that fits — don't just bolt on growth.</h2>
+      <p class="muted">Each falling block is a <strong>candidate business</strong>. Before you place it, run the gate:
+      the <strong>better-off test</strong> (does the parent actually make it more valuable?) and the
+      <strong>ownership test</strong> (must you <em>own</em> it, or could you ally/contract instead?). Acquire the ones
+      that pass; <strong>walk away</strong> from the ones that don't — forcing a bad-fit business in stacks up
+      <em>junk</em> you can't clear. A row clears only when it's <strong>full, all parent-fit, and balanced</strong>
+      (cash cows funding stars). Sprawl tops you out — the conglomerate discount.</p>
+
+      <canvas id="screen" tabindex="0" aria-label="Portfolio Tetris board"></canvas>
+
+      <div class="arcade-bar">
+        <button class="btn primary" id="startBtn">▶ Start</button>
+        <button class="btn" id="acquireBtn" disabled>✓ Acquire (Y)</button>
+        <button class="btn ghost" id="walkBtn" disabled>✗ Walk away (N)</button>
+        <button class="btn ghost" id="pauseBtn" disabled>⏸ Pause</button>
+        <span class="spacer"></span>
+        <span class="note" id="statusLine">Press Start to open the deal flow.</span>
+      </div>
+
+      <div class="legend">
+        Gate: <span class="kbd">Y</span> acquire · <span class="kbd">N</span> walk ·
+        Place: <span class="kbd">←</span> <span class="kbd">→</span> column · <span class="kbd">Space</span>/<span class="kbd">↓</span> drop ·
+        <span class="kbd">P</span> pause
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🎓 What you just learned</h2>
+      <p class="muted"><strong>Framework — Porter's three tests, the better-off/ownership logic, and portfolio fit (BCG / Ashridge).</strong>
+      Adding a business only creates value when the parent has a real <em>parenting advantage</em> — it makes the unit
+      <strong>better off</strong> than it would be alone — and when you genuinely need to <strong>own</strong> it rather than
+      ally or contract. A balanced portfolio funds its <strong>stars</strong> with its <strong>cash cows</strong>; a pile of
+      unrelated businesses with no parenting logic is <strong>"di-worse-ification"</strong> that trades at a conglomerate discount.</p>
+      <p class="muted">Vertical-integration moves are the same test with an extra condition: a supplier or distributor only
+      adds value if it <strong>connects to your chain</strong> and you couldn't get the same benefit through a contract —
+      otherwise it's rigidity you can't easily undo. <strong>Ferrero</strong> integrating backward into hazelnuts passed those
+      tests; <strong>Vista Outdoor</strong>'s unrelated sprawl didn't. The discipline that wins here is the discipline that
+      wins in real portfolios: acquire only what you can make better off and must own, and walk away from the rest.</p>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

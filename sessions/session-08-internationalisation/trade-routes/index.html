@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐸 Trade Routes</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <style>
+    #screen {
+      display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; max-height: 74vh;
+      background: var(--paper-3); border: 1.5px solid var(--ink); border-radius: var(--radius);
+      touch-action: none;
+    }
+    .picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
+    .opt {
+      flex: 1 1 150px; text-align: left; cursor: pointer;
+      border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-3);
+      padding: 10px 12px; transition: border-color .12s ease, background .12s ease;
+    }
+    .opt:hover { border-color: var(--ink); }
+    .opt.sel { border-color: var(--framework); background: rgba(14,107,87,0.08); border-width: 1.5px; }
+    .opt b { font-family: var(--display); font-size: 15px; display: block; }
+    .opt span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); line-height: 1.45; display: block; margin-top: 3px; }
+    .arcade-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+    .arcade-bar .spacer { flex: 1; }
+    .legend { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.9; }
+    .legend .kbd { margin: 0 1px; }
+  </style>
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">🐸 Trade Routes</span>
+      <span class="crumbs"><a href="../../../index.html">← Board</a> · S08 · Framework</span>
+    </div>
+
+    <div class="panel">
+      <h2>Cross into the foreign market — match posture, mode &amp; timing.</h2>
+      <p class="muted">Guide your firm from the home market (bottom) across the entry barriers — tariffs, regulation,
+      cultural distance, entrenched rivals, and a moving <strong>timing window</strong> — to "established abroad" (top).
+      Before you go, set your <strong>integration–responsiveness posture</strong> and pick an <strong>entry mode</strong>.
+      Those choices set how your craft handles and how much value you bank on arrival. The first market is close to home;
+      the second is distant and demands more local responsiveness — the <strong>Zara</strong> dilemma.</p>
+
+      <div id="setup">
+        <p class="note" style="margin-bottom:4px">1 · Strategy posture (integration ↔ responsiveness)</p>
+        <div class="picker" id="postures"></div>
+        <p class="note" style="margin:12px 0 4px">2 · Entry mode</p>
+        <div class="picker" id="modes"></div>
+      </div>
+
+      <div class="arcade-bar">
+        <button class="btn primary" id="startBtn">▶ Start crossing</button>
+        <button class="btn ghost" id="pauseBtn" disabled>⏸ Pause</button>
+        <label class="note" style="display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="turnBased" /> Turn-based (no reflex)
+        </label>
+        <span class="spacer"></span>
+        <span class="note" id="statusLine"></span>
+      </div>
+
+      <canvas id="screen" tabindex="0" aria-label="Trade Routes play area" style="margin-top:12px"></canvas>
+
+      <div class="legend">
+        <span class="kbd">↑</span> advance · <span class="kbd">↓</span> back · <span class="kbd">←</span> <span class="kbd">→</span> sidestep ·
+        <span class="kbd">Space</span> wait (turn-based tick) · <span class="kbd">P</span> pause
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🎓 What you just learned</h2>
+      <p class="muted"><strong>Framework — the integration–responsiveness grid, entry modes, and where/when to enter.</strong>
+      Successful internationalisation isn't charging in; it's <strong>matching</strong> three things to the specific market:
+      your <em>posture</em> (global integration vs local responsiveness — international, multidomestic, global, transnational),
+      your <em>entry mode</em> (export, license, JV, wholly-owned — each trading commitment for control and payoff), and your
+      <em>timing</em> (enter in the window — too early and the market's empty, too late and first-movers have it).</p>
+      <p class="muted">A <strong>global</strong> posture is fast and cheap to run but rigid — it gets squashed by local rivals in a
+      market that demands responsiveness. A <strong>multidomestic</strong> craft dodges local hazards but is slow and costly to
+      replicate everywhere. The winner is usually <strong>transnational</strong> — integrated <em>and</em> locally responsive,
+      the balance <strong>Zara</strong> strikes: globally coordinated logistics, locally tuned ranges. Read the market, pick the
+      posture and mode that fit it, and enter in the window.</p>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
