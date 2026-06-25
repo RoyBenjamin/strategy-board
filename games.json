@@ -79,7 +79,16 @@
     {
       "number": 8,
       "title": "Strategies for internationalisation",
-      "games": []
+      "games": [
+        {
+          "title": "Trade Routes",
+          "emoji": "🐸",
+          "type": "framework",
+          "description": "Cross the barriers into foreign markets — match strategy, entry mode and timing or get squashed.",
+          "path": "sessions/session-08-internationalisation/trade-routes/index.html",
+          "status": "ready"
+        }
+      ]
     },
     {
       "number": 9,
