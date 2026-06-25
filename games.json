@@ -60,7 +60,16 @@
     {
       "number": 6,
       "title": "Vertical integration and diversification",
-      "games": []
+      "games": [
+        {
+          "title": "Portfolio Tetris",
+          "emoji": "🧱",
+          "type": "framework",
+          "description": "Drop businesses into your portfolio — only well-fitting, parent-advantaged pieces clear; sprawl tops you out.",
+          "path": "sessions/session-06-integration-diversification/portfolio-tetris/index.html",
+          "status": "ready"
+        }
+      ]
     },
     {
       "number": 7,
