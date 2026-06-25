@@ -65,7 +65,16 @@
     {
       "number": 7,
       "title": "Mergers, acquisitions and alliances",
-      "games": []
+      "games": [
+        {
+          "title": "Winner's Curse",
+          "emoji": "⚔️",
+          "type": "simulation",
+          "description": "Bid for takeover targets against rivals — overpay and you're cursed; sometimes you should ally instead.",
+          "path": "sessions/session-07-ma-and-alliances/winners-curse/index.html",
+          "status": "ready"
+        }
+      ]
     },
     {
       "number": 8,
