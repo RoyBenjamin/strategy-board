@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>👾 Margin Invaders</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <style>
+    /* Game-local layout only — all colours/fonts come from theme tokens. */
+    .arcade-stage { position: relative; }
+    #screen {
+      display: block; width: 100%; height: auto;
+      aspect-ratio: 3 / 2; max-height: 72vh;
+      background: var(--paper-3);
+      border: 1.5px solid var(--ink); border-radius: var(--radius);
+      touch-action: none;
+    }
+    .arcade-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-top: 14px;
+    }
+    .arcade-bar .spacer { flex: 1; }
+    .keyhints {
+      margin-top: 14px; font-family: var(--mono); font-size: 12.5px;
+      color: var(--muted); letter-spacing: 0.02em; line-height: 2.1;
+    }
+    .keyhints .kbd { margin: 0 1px; }
+  </style>
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">👾 Margin Invaders</span>
+      <span class="crumbs"><a href="../../../index.html">← Board</a> · S05 · Simulation</span>
+    </div>
+
+    <div class="panel">
+      <h2>Defend the gap. Pick a lane.</h2>
+      <p class="muted">You're the incumbent at the bottom of the screen. Descending invaders are
+      <strong>entrants</strong> attacking your market — cheap <span style="color:var(--good);font-weight:600">me-too</span>
+      firms and <span style="color:var(--quiz);font-weight:600">premium imitators</span>. Your shield is the wedge
+      between <strong>Willingness&nbsp;to&nbsp;Pay</strong> and <strong>Cost</strong> — the value you create.
+      Blast invaders with the <em>matching</em> weapon, but you can't spam both: flip-flop between cost and
+      differentiation and you overheat — <strong>stuck in the middle</strong>. Commit to one position and your gap
+      becomes a wall.</p>
+
+      <div class="arcade-stage">
+        <canvas id="screen" tabindex="0" aria-label="Margin Invaders play area"></canvas>
+      </div>
+
+      <div class="arcade-bar">
+        <button class="btn primary" id="startBtn">▶ Start</button>
+        <button class="btn ghost" id="pauseBtn" disabled>⏸ Pause</button>
+        <button class="btn ghost" id="muteBtn">🔇 Sound off</button>
+        <span class="spacer"></span>
+        <span class="note" id="statusLine">Press Start (or Space) to defend your margin.</span>
+      </div>
+
+      <div class="keyhints">
+        <span class="kbd">←</span> <span class="kbd">→</span> / <span class="kbd">A</span> <span class="kbd">D</span> move ·
+        <span class="kbd">Space</span> fire ·
+        <span class="kbd">Z</span> cost-cuts weapon (🟢) · <span class="kbd">X</span> differentiation weapon (🔵) ·
+        <span class="kbd">P</span> pause · <span class="kbd">M</span> sound
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🎓 What you just learned</h2>
+      <p class="muted"><strong>Framework — the value stick &amp; Porter's generic strategies.</strong>
+      Competitive advantage isn't the price you charge; it's the size of the gap you create between what
+      customers will pay (<strong>WTP</strong>) and what it costs you to serve them. Price just divides that gap.
+      The way you <em>defend</em> it is by committing to <strong>one</strong> engine for widening it —
+      <strong>cost leadership</strong> (drive cost down) <em>or</em> <strong>differentiation</strong> (lift WTP up).</p>
+      <p class="muted">Try to do both at once and the two pull against each other: chasing cost erodes the
+      premium you can charge, chasing premium inflates your cost base — the wedge collapses and you're
+      <strong>"stuck in the middle,"</strong> squeezed from both sides. That's exactly what happens to an incumbent
+      who won't choose when a focused entrant like <strong>JetSMART</strong> attacks <strong>Sky Airline</strong>
+      on pure cost: a committed low-cost defender keeps the gap; a straddler gets undercut and out-differentiated
+      at the same time. Pick a lane, widen the gap, and hold it.</p>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
