@@ -116,7 +116,16 @@
     {
       "number": 10,
       "title": "Strategy in uncertain environments",
-      "games": []
+      "games": [
+        {
+          "title": "Scenario Storm",
+          "emoji": "☄️",
+          "type": "simulation",
+          "description": "Diagnose the environment, pick the matching strategy style, and survive a storm of uncertain shocks.",
+          "path": "sessions/session-10-uncertain-environments/scenario-storm/index.html",
+          "status": "ready"
+        }
+      ]
     }
   ]
 }
