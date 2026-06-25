@@ -168,7 +168,13 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); line-height: 1.08; 
 .cell--win .here::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--paper); }
 
 /* ====================== THE BOARD (sessions) ================ */
-#hub { padding: 18px 0 10px; }
+#hub {
+  padding: 22px 0 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
 .board-rule {
   display: flex; align-items: baseline; justify-content: space-between;
   border-top: 2px solid var(--ink); padding-top: 12px; margin-top: 8px;
@@ -176,35 +182,17 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); line-height: 1.08; 
 .board-rule h2 { font-size: 13px; font-family: var(--mono); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin: 0; }
 .board-rule .note { margin: 0; }
 
-.session {
-  display: grid;
-  grid-template-columns: var(--gutter) 1fr;
-  gap: 26px;
-  border-top: 1px solid var(--rule);
-  padding: 26px 0;
-}
-.session__coord {
+/* each game is a card in the board grid; the session coordinate rides on the card */
+.card__coord {
+  display: block;
   font-family: var(--mono);
-  font-weight: 600;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  padding-top: 2px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 2px 0 8px;
 }
-.session__coord .s { color: var(--muted); }
-.session__title {
-  font-family: var(--prose);
-  font-weight: 500;
-  font-size: clamp(20px, 2.4vw, 26px);
-  letter-spacing: -0.01em;
-  margin: 0 0 18px;
-  max-width: 28ch;
-}
-.session__plays {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
-  gap: 16px;
-}
+.card__coord .s { color: var(--ink); font-weight: 600; letter-spacing: 0.06em; }
 
 /* ====================== CARDS (plays) ======================= */
 .card {
@@ -368,7 +356,5 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var
   .hero__inner { grid-template-columns: 1fr; gap: 34px; }
   .payoff { max-width: 420px; }
   .cell .cell__k { font-size: 9.5px; letter-spacing: 0.06em; }
-  .session { grid-template-columns: 1fr; gap: 8px; }
-  .session__coord { padding-top: 0; }
   .board-rule .note { display: none; }
 }
