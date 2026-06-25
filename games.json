@@ -102,7 +102,16 @@
     {
       "number": 9,
       "title": "Digital strategy",
-      "games": []
+      "games": [
+        {
+          "title": "Platform Pac-Maze",
+          "emoji": "🟡",
+          "type": "simulation",
+          "description": "Grow a connected network of users, capture the value, and pivot to fend off disruptors before they erode it.",
+          "path": "sessions/session-09-digital-strategy/platform-pac-maze/index.html",
+          "status": "ready"
+        }
+      ]
     },
     {
       "number": 10,

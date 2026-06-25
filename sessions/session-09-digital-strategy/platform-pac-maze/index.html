@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🟡 Platform Pac-Maze</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <style>
+    #screen {
+      display: block; width: 100%; height: auto; aspect-ratio: 19 / 13; max-height: 74vh;
+      background: var(--paper-3); border: 1.5px solid var(--ink); border-radius: var(--radius);
+      touch-action: none;
+    }
+    .arcade-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+    .arcade-bar .spacer { flex: 1; }
+    .legend { margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.9; }
+    .legend .kbd { margin: 0 1px; }
+    .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; margin: 0 3px 2px 0; }
+  </style>
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">🟡 Platform Pac-Maze</span>
+      <span class="crumbs"><a href="../../../index.html">← Board</a> · S09 · Simulation</span>
+    </div>
+
+    <div class="panel">
+      <h2>Grow a connected network — then capture the value.</h2>
+      <p class="muted">Dots are <strong>users / data nodes</strong>. Eating them in an unbroken run builds your
+      <strong>network-effect multiplier</strong> — increasing returns. Break the chain and value migrates away
+      (the multiplier resets). The <span style="color:var(--good);font-weight:600">green ring</span> is the
+      <strong>value-capture</strong> zone: nodes there bank <em>node&nbsp;×&nbsp;multiplier</em>, while the interior only
+      grows the network. <strong>Ghosts are disruptors</strong> — an entrant platform and an incumbent fighting back.
+      <strong>Power pellets are pivots</strong> (open API / multi-home / envelop) that let you eat a disruptor. Tip the
+      board into <strong>critical mass</strong> before they erode your network.</p>
+
+      <canvas id="screen" tabindex="0" aria-label="Platform Pac-Maze"></canvas>
+
+      <div class="arcade-bar">
+        <button class="btn primary" id="startBtn">▶ Start</button>
+        <button class="btn ghost" id="pauseBtn" disabled>⏸ Pause</button>
+        <label class="note" style="display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="gridStep" /> Grid-step (no reflex)
+        </label>
+        <button class="btn ghost" id="muteBtn">🔇 Sound off</button>
+        <span class="spacer"></span>
+        <span class="note" id="statusLine">Press Start to launch the platform.</span>
+      </div>
+
+      <div class="legend">
+        <span class="swatch" style="background:var(--warn)"></span>you (the platform) ·
+        <span class="swatch" style="background:var(--simulation)"></span><span class="swatch" style="background:var(--quiz)"></span>disruptors ·
+        <span class="swatch" style="background:rgba(14,107,87,0.18)"></span>capture ring ·
+        <span class="kbd">←</span><span class="kbd">→</span><span class="kbd">↑</span><span class="kbd">↓</span> move ·
+        <span class="kbd">P</span> pause · <span class="kbd">M</span> sound
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🎓 What you just learned</h2>
+      <p class="muted"><strong>Framework — digital value creation &amp; capture, network effects, platform vs pipeline.</strong>
+      Digital strategy runs on <strong>increasing returns</strong>: each connected user makes the platform more valuable, so
+      density compounds — that's why your multiplier grows the longer your network stays connected, and collapses when the
+      chain breaks and users multi-home away. But <em>creating</em> value isn't <em>capturing</em> it: you only bank the
+      payoff where your platform position lets you (the capture ring) — elsewhere a disruptor can take what you built.</p>
+      <p class="muted">The decisive moves are <strong>pivots</strong> — opening an API, enabling multi-homing, enveloping an
+      adjacent service — timed to fend off disruptors and tip the market to <strong>winner-take-most</strong> before rivals
+      erode you. It's the logic of the <strong>Just Eat / Takeaway.com</strong> fight: win density, capture position, and
+      reach critical mass first. Create a connected network, capture the value, and pivot at the right moment.</p>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
