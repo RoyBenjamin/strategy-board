@@ -19,10 +19,9 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-> 💡 Why a server? The hub fetches `games.json`, which browsers block over `file://`. Individual
-> games (the sliders/quiz) also open fine by double-clicking their `index.html`.
-
-Or just open **`index.html`** in a browser for the hub (some browsers need the server above).
+> 💡 Why a server? The games load as **ES modules** and the hub `fetch`es `games.json` — both of which
+> browsers block over `file://`. Run the little server above (or use the hosted site); don't open the
+> files directly.
 
 ---
 
@@ -33,15 +32,17 @@ Or just open **`index.html`** in a browser for the hub (some browsers need the s
 | **2** | Competitive analysis: the traditional view | 🎯 [Five Forces Analyzer](sessions/session-02-competitive-analysis/five-forces/) | Framework |
 | **3** | Competitive dynamics | ⚔️ [Price War](sessions/session-03-competitive-dynamics/price-war/) | Simulation |
 | **4** | Resources and capabilities | 🧠 [VRIO Scenarios](sessions/session-04-resources-capabilities/vrio-quiz/) | Quiz |
-| **5** | Cost-based advantage & differentiation | 🚧 Planned | — |
-| **6** | Vertical integration & diversification | 🚧 Planned | — |
-| **7** | Mergers, acquisitions & alliances | 🚧 Planned | — |
-| **8** | Strategies for internationalisation | 🚧 Planned | — |
-| **9** | Digital strategy | 🚧 Planned | — |
-| **10** | Strategy in uncertain environments | 🚧 Planned | — |
+| **5** | Cost-based advantage & differentiation | 👾 [Margin Invaders](sessions/session-05-cost-and-differentiation/margin-invaders/) | Simulation |
+| **6** | Vertical integration & diversification | 🧱 [Portfolio Tetris](sessions/session-06-integration-diversification/portfolio-tetris/) | Framework |
+| **7** | Mergers, acquisitions & alliances | 💸 [Winner's Curse](sessions/session-07-ma-and-alliances/winners-curse/) | Simulation |
+| **8** | Strategies for internationalisation | 🐸 [Trade Routes](sessions/session-08-internationalisation/trade-routes/) | Framework |
+| **9** | Digital strategy | 🟡 [Platform Pac-Maze](sessions/session-09-digital-strategy/platform-pac-maze/) | Simulation |
+| **10** | Strategy in uncertain environments | ☄️ [Scenario Storm](sessions/session-10-uncertain-environments/scenario-storm/) | Simulation |
 
-Each planned session already has a folder, a `README.md`, and a `SPEC.md` describing a candidate game
-— so the roadmap is visible and ready to build out. 🛠️
+All nine sessions now ship a playable game, each ending with a debrief that ties the play back to its
+framework. The retro arcade games (5, 6, 8, 9, 10) share a small canvas engine,
+[`assets/js/arcade.js`](assets/js/arcade.js) — fixed-timestep game loop, keyboard input, and
+theme-aware draw helpers. 🛠️
 
 ---
 
@@ -82,22 +83,21 @@ cp -r templates/game-template sessions/session-05-cost-and-differentiation/posit
 
 ---
 
-## 🌐 Share it with classmates (GitHub Pages)
+## 🌐 Hosting
 
-Host the playground for free so anyone can play via a link:
-
-1. Push this repo to GitHub.
-2. Repo **Settings → Pages**.
-3. **Build and deployment → Source: _Deploy from a branch_**, branch **`main`**, folder **`/ (root)`**.
-4. Save — your hub goes live at `https://<your-username>.github.io/strategy/`. 🎉
+It's a zero-build static site, so any static host works. This playground deploys on **Vercel** — point
+a project at the repo with **no build command** and the **output/root directory set to the repo root**,
+and every push to `main` ships automatically. (GitHub Pages or Netlify work the same way — just serve
+the repo root.) 🎉
 
 ---
 
 ## 🎨 Design — "The Strategy Board"
 
 The visual identity treats strategy's own native artifact — the **grid** (2×2 matrices, payoff
-tables) — as the system. A cool drafting-paper field with a faint graph grid, sessions laid out as
-**coordinates** (S02…S10), and a hero **2×2 payoff matrix** that argues why playing beats reading.
+tables) — as the system. A cool drafting-paper field with a faint graph grid, a responsive board of
+type-coded play cards each tagged with its session **coordinate** (S02…S10), and a hero **2×2 payoff
+matrix** that argues why playing beats reading.
 
 - **Palette:** drafting paper + blue-black ink + three print spot colours that encode game type —
   🟢 viridian = framework, 🔴 vermilion = simulation, 🔵 cobalt = quiz.
