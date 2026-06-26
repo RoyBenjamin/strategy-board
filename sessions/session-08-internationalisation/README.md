@@ -4,4 +4,5 @@ Going global: where to compete, how to enter, and how to balance global scale wi
 responsiveness.
 
 ## Games
-- 🚧 _Planned._ See [SPEC.md](SPEC.md) for the candidate game.
+- **[🐸 Trade Routes](trade-routes/)** — cross the barriers into foreign markets; match strategy
+  posture, entry mode and timing or get squashed. ([spec](trade-routes/SPEC.md))

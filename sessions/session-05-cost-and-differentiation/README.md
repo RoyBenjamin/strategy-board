@@ -4,4 +4,5 @@ Porter's generic strategies: compete on cost, on differentiation — and the dan
 the middle".
 
 ## Games
-- 🚧 _Planned._ See [SPEC.md](SPEC.md) for the candidate game.
+- **[👾 Margin Invaders](margin-invaders/)** — defend your WTP–cost gap against waves of low-cost and
+  premium entrants; commit to a position or get squeezed. ([spec](margin-invaders/SPEC.md))
