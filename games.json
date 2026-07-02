@@ -48,11 +48,11 @@
       "title": "Cost-based competitive advantage and differentiation",
       "games": [
         {
-          "title": "Margin Invaders",
-          "emoji": "👾",
+          "title": "Stuck in the Middle?",
+          "emoji": "⚖️",
           "type": "simulation",
-          "description": "Defend your WTP–cost gap against waves of low-cost and premium entrants — commit to a position or get squeezed.",
-          "path": "sessions/session-05-cost-and-differentiation/margin-invaders/index.html",
+          "description": "Run Sky Airline for 8 quarters between LATAM and JetSMART — commit to one engine (cost or WTP) or get squeezed.",
+          "path": "sessions/session-05-cost-and-differentiation/stuck-in-the-middle/index.html",
           "status": "ready"
         }
       ]
@@ -62,11 +62,11 @@
       "title": "Vertical integration and diversification",
       "games": [
         {
-          "title": "Portfolio Tetris",
-          "emoji": "🧱",
+          "title": "Portfolio Architect",
+          "emoji": "🏗️",
           "type": "framework",
-          "description": "Drop businesses into your portfolio — only well-fitting, parent-advantaged pieces clear; sprawl tops you out.",
-          "path": "sessions/session-06-integration-diversification/portfolio-tetris/index.html",
+          "description": "Eight deals cross your desk — run the better-off and ownership tests, then acquire, partner or walk.",
+          "path": "sessions/session-06-integration-diversification/portfolio-architect/index.html",
           "status": "ready"
         }
       ]
@@ -90,11 +90,11 @@
       "title": "Strategies for internationalisation",
       "games": [
         {
-          "title": "Trade Routes",
-          "emoji": "🐸",
+          "title": "Go Global",
+          "emoji": "🌍",
           "type": "framework",
-          "description": "Cross the barriers into foreign markets — match strategy, entry mode and timing or get squashed.",
-          "path": "sessions/session-08-internationalisation/trade-routes/index.html",
+          "description": "Six border crossings — match strategy posture, entry mode and timing to each market's evidence.",
+          "path": "sessions/session-08-internationalisation/go-global/index.html",
           "status": "ready"
         }
       ]
@@ -104,11 +104,11 @@
       "title": "Digital strategy",
       "games": [
         {
-          "title": "Platform Pac-Maze",
-          "emoji": "🟡",
+          "title": "Platform Wars",
+          "emoji": "📱",
           "type": "simulation",
-          "description": "Grow a connected network of users, capture the value, and pivot to fend off disruptors before they erode it.",
-          "path": "sessions/session-09-digital-strategy/platform-pac-maze/index.html",
+          "description": "Balance both sides of a delivery platform's network, out-grow a funded rival, and monetise at the right moment.",
+          "path": "sessions/session-09-digital-strategy/platform-wars/index.html",
           "status": "ready"
         }
       ]
@@ -118,11 +118,11 @@
       "title": "Strategy in uncertain environments",
       "games": [
         {
-          "title": "Scenario Storm",
-          "emoji": "☄️",
-          "type": "simulation",
-          "description": "Diagnose the environment, pick the matching strategy style, and survive a storm of uncertain shocks.",
-          "path": "sessions/session-10-uncertain-environments/scenario-storm/index.html",
+          "title": "Strategy Compass",
+          "emoji": "🧭",
+          "type": "framework",
+          "description": "Diagnose six environments — residual uncertainty and the strategy style each one rewards.",
+          "path": "sessions/session-10-uncertain-environments/strategy-compass/index.html",
           "status": "ready"
         }
       ]

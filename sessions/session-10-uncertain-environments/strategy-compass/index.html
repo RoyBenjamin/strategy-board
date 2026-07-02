@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧭 Strategy Compass</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <style>
+    /* Game-local layout only — colours/fonts come from theme tokens. */
+    .case__tag {
+      display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; border: 1px solid var(--rule-2); padding: 2px 8px; margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .case h3 { margin: 0 0 6px; font-size: 20px; }
+    .evidence { margin: 10px 0 4px; padding-left: 20px; }
+    .evidence li { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 5px 0; }
+    .decision { margin: 16px 0 4px; }
+    .decision h4 { margin: 0 0 8px; font-size: 14.5px; }
+    .decision .hintline { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin: 0 0 6px; }
+    .feedback { border-left: 4px solid var(--rule-2); padding: 10px 14px; margin: 14px 0; font-size: 14.5px; line-height: 1.55; }
+    .feedback.good { border-color: var(--good); background: rgba(14,107,87,0.07); }
+    .feedback.bad  { border-color: var(--bad);  background: rgba(178,58,46,0.07); }
+    .feedback.flat { border-color: var(--rule-2); background: var(--paper-3); }
+    .scoreline { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+    .cheat { font-size: 13.5px; line-height: 1.5; }
+    .cheat h4 { margin: 12px 0 4px; font-size: 13px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .cheat p { margin: 4px 0; color: var(--ink-soft); }
+    .cheat strong { color: var(--ink); }
+  </style>
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">🧭 Strategy Compass</span>
+      <span class="crumbs"><a href="../../../index.html">← Board</a> · S10 · Framework</span>
+    </div>
+
+    <div class="panel">
+      <h2>Six environments. None of them want your favourite strategy.</h2>
+      <p class="muted">Leaders fail under uncertainty mostly by bringing one fixed playbook to every
+      environment. Each round below is a different world: read the signals, judge <strong>how much
+      residual uncertainty</strong> remains after good analysis, and choose the <strong>strategy
+      style</strong> the environment actually rewards.</p>
+
+      <div class="row">
+        <div class="col" style="flex:1.7">
+          <div class="case panel" style="margin:0 0 6px;padding:18px 20px" id="case"></div>
+          <p class="scoreline center" id="scoreline">Score 0</p>
+          <div id="feedback"></div>
+          <div id="acts" class="center" style="margin-top:12px"></div>
+          <p class="note center" id="progress"></p>
+        </div>
+        <div class="col">
+          <div class="panel cheat" style="margin:0;padding:16px 18px">
+            <h3 style="margin:0">📖 Field guide</h3>
+            <h4>Residual uncertainty (after best analysis)</h4>
+            <p><strong>1 · Clear enough</strong> — one forecastable future.</p>
+            <p><strong>2 · Alternate futures</strong> — a few discrete outcomes (an election, a ruling, a certification).</p>
+            <p><strong>3 · Range of futures</strong> — a continuous range, no scenarios enumerate it.</p>
+            <p><strong>4 · True ambiguity</strong> — you can't even list the dimensions yet.</p>
+            <h4>Strategy styles (predictability × malleability)</h4>
+            <p><strong>Classical</strong> — predictable, can't change it: analyse, plan, position.</p>
+            <p><strong>Adaptive</strong> — unpredictable, can't change it: experiment fast, keep options.</p>
+            <p><strong>Visionary</strong> — predictable(ish), you can shape it: commit big, build the future.</p>
+            <p><strong>Shaping</strong> — unpredictable, you can shape it: orchestrate an ecosystem, set standards.</p>
+            <p><strong>Renewal</strong> — the environment is harsh: survive first, choose a style second.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🎓 What this teaches</h2>
+      <p class="muted"><strong>Framework — "Your Strategy Needs a Strategy" (Reeves et al.) and the
+      four levels of residual uncertainty (Courtney, Kirkland &amp; Viguerie).</strong> The classical
+      strategy toolkit — forecast, plan, commit — quietly assumes the world is predictable and beyond
+      your influence. Both assumptions are diagnoses, not facts. Ask two questions of any environment:
+      <em>can I predict it?</em> and <em>can I (or anyone) change it?</em> The answers pick one of
+      five styles — classical, adaptive, visionary, shaping, renewal — and applying the wrong style
+      isn't neutral: planning in chaos and improvising in stability both destroy value.</p>
+      <p class="muted">The second diagnosis is the <strong>level of residual uncertainty</strong> —
+      what's left <em>after</em> the best possible analysis. Level 1 rewards positioning; level 2
+      rewards option-taking on discrete outcomes; level 3 rewards staged bets and scenario planning;
+      level 4 rewards cheap probes and patience. The discipline is doing the analysis first, so you
+      neither treat a forecastable world as a casino nor a casino as forecastable.</p>
+      <div class="reflect">
+        <h3>🧭 Take it to class</h3>
+        <ul>
+          <li>Diagnose your own organisation's environment: level of residual uncertainty, and which
+          of the two questions (predictability / malleability) was harder to answer honestly?</li>
+          <li>Which vignette did you misdiagnose, and what signal did you over-weight? Leaders usually
+          err toward the style they personally enjoy — which one is yours?</li>
+          <li>Renewal overrides the grid: when resources run out, survival comes first. What early
+          indicators would tell you to switch to renewal <em>before</em> the cash forces you?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

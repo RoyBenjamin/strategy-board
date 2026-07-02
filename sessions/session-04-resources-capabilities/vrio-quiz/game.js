@@ -26,7 +26,7 @@ const questions = [
       "Competitive parity — valuable but not rare",
       "Competitive disadvantage",
     ],
-    answer: 2,
+    answer: 2, tag: "Rarity",
     explain: "The capability is valuable (customers want bread) but everyone has it, so it is not rare. Valuable-but-common resources yield parity, not advantage.",
   },
   {
@@ -37,7 +37,7 @@ const questions = [
       "Competitive parity",
       "Not a resource at all",
     ],
-    answer: 1,
+    answer: 1, tag: "Imitability",
     explain: "Valuable and (for now) rare gives an edge — but because it is cheap to imitate, the advantage erodes. That's the textbook 'temporary' case.",
   },
   {
@@ -48,7 +48,7 @@ const questions = [
       "Sustained competitive advantage",
       "Competitive disadvantage",
     ],
-    answer: 2,
+    answer: 2, tag: "Imitability",
     explain: "Valuable, rare, costly to imitate (path-dependent, socially complex) AND the firm is organised to use it — all four boxes ticked = sustained advantage.",
   },
   {
@@ -59,7 +59,7 @@ const questions = [
       "The firm isn't Organised to capture the value",
       "The resource is easily imitated",
     ],
-    answer: 2,
+    answer: 2, tag: "Organisation",
     explain: "The 'O' in VRIO: even a V-R-I resource creates no realised advantage if the firm lacks the structure, processes and systems to exploit it.",
   },
   {
@@ -70,7 +70,7 @@ const questions = [
       "It is always more valuable to customers",
       "It never needs to be organised",
     ],
-    answer: 1,
+    answer: 1, tag: "Imitability",
     explain: "Imitation barriers are the crux of 'sustained'. Socially complex, causally ambiguous, path-dependent resources are hard for rivals to copy or buy — unlike a transferable asset.",
   },
   {
@@ -81,8 +81,52 @@ const questions = [
       "Competitive disadvantage — it fails the Value test",
       "Competitive parity",
     ],
-    answer: 2,
+    answer: 2, tag: "Value",
     explain: "Value is the first gate. If a resource doesn't help exploit an opportunity or neutralise a threat, rarity and inimitability are irrelevant — it can even be a costly disadvantage.",
+  },
+  {
+    prompt: "For decades, a photography firm's mastery of film chemistry was valuable, rare, inimitable and fully exploited. Then smartphones arrived and film demand collapsed. What does VRIO say about the capability now?",
+    options: [
+      "Still a sustained advantage — the capability itself hasn't changed",
+      "It now fails the Value test — value is context-dependent, and the context moved",
+      "It now fails the Rarity test — everyone has film chemistry",
+      "It now fails the Organisation test",
+    ],
+    answer: 1, tag: "Value",
+    explain: "Nothing about the capability changed — the environment did. Value is granted by the market, not owned by the firm, so a shift in demand or technology can silently switch a 'V' to a 'not-V'. This is why resources need maintenance and reconfiguration (the Klöckner problem: yesterday's advantage, digitising industry).",
+  },
+  {
+    prompt: "Two retail chains buy the same off-the-shelf CRM software. One simply installs it; the other weaves it into a distinctive store-service culture, producing personalised service rivals can't seem to match. Where does the second chain's rarity come from?",
+    options: [
+      "The software — enterprise CRM systems are rare",
+      "Nowhere — since the software is common, there can be no rarity",
+      "The combination: a common resource bundled with a distinctive complementary capability is itself rare",
+      "Rarity doesn't matter once a resource is valuable",
+    ],
+    answer: 2, tag: "Rarity",
+    explain: "Resources are rarely rare in isolation — combinations are. A commodity input bundled with a socially complex capability (the service culture) forms a bundle few competitors hold. That's also why the imitators who buy the same software keep failing to replicate the result.",
+  },
+  {
+    prompt: "A hedge fund's stellar returns trace almost entirely to one star portfolio manager — publicly profiled, headhunted weekly, and personally loyal to no one. VRIO verdict on this 'resource'?",
+    options: [
+      "Sustained competitive advantage — talent is inimitable",
+      "Temporary at best — the resource is mobile, so rivals can simply hire it away",
+      "Competitive parity",
+      "Competitive disadvantage",
+    ],
+    answer: 1, tag: "Imitability",
+    explain: "Imitation includes ACQUIRING the resource, not just copying it. A resource that can walk out the door (and capture its own value in pay negotiations) fails the costly-to-imitate test — unlike capabilities embedded in teams, culture and process, which don't fit in an elevator.",
+  },
+  {
+    prompt: "A conglomerate acquires a nimble direct-to-consumer brand whose speed was valuable, rare and hard to imitate — then routes every launch through quarterly corporate sign-off. Launch speed halves within a year. What happened, in VRIO terms?",
+    options: [
+      "The brand's resources were never really rare",
+      "The Organisation test cuts both ways — the wrong structure can destroy a resource's value, not just fail to exploit it",
+      "Imitability failed: rivals copied the brand",
+      "Nothing — VRIO only applies to standalone firms",
+    ],
+    answer: 1, tag: "Organisation",
+    explain: "'O' is not a formality at the end of the checklist — it's the machinery that converts potential into realised advantage, and mismatched machinery runs in reverse. The same test explains many failed acquisitions: the buyer pays for V-R-I and then organises it away.",
   },
 ];
 

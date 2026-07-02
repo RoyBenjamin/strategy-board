@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏗️ Portfolio Architect</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <style>
+    /* Game-local layout only — colours/fonts come from theme tokens. */
+    .deal__tag {
+      display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; border: 1px solid var(--rule-2); padding: 2px 8px; margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .deal h3 { margin: 0 0 6px; font-size: 20px; }
+    .evidence { margin: 10px 0 4px; padding-left: 20px; }
+    .evidence li { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 5px 0; }
+    .testq { margin: 16px 0 4px; }
+    .testq h4 { margin: 0 0 6px; font-size: 14.5px; }
+    .testq .q-option { padding: 8px 12px; font-size: 14px; margin: 4px 0; }
+    .actrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .feedback { border-left: 4px solid var(--rule-2); padding: 10px 14px; margin: 14px 0; font-size: 14.5px; line-height: 1.55; }
+    .feedback.good { border-color: var(--good); background: rgba(14,107,87,0.07); }
+    .feedback.bad  { border-color: var(--bad);  background: rgba(178,58,46,0.07); }
+    .feedback.flat { border-color: var(--rule-2); background: var(--paper-3); }
+    /* mini BCG grid */
+    .bcg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .bcg__cell {
+      min-height: 92px; border: 1px dashed var(--rule-2); padding: 8px 10px; background: var(--paper-3);
+    }
+    .bcg__cell h5 { margin: 0 0 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .bcg__item { font-size: 13px; margin: 3px 0; }
+    .bcg__item.partner { color: var(--muted); }
+    .bcg__axes { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+    .scoreline { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">🏗️ Portfolio Architect</span>
+      <span class="crumbs"><a href="../../../index.html">← Board</a> · S06 · Framework</span>
+    </div>
+
+    <div class="panel">
+      <h2>Eight deals cross your desk. Most shouldn't happen.</h2>
+      <p class="muted">You run corporate strategy at <strong>Velluto Group</strong>, a premium
+      confectionery maker (think Ferrero): strong brands, Europe-wide distribution, deep procurement
+      scale, patient family capital. Bankers keep pitching deals. For each one, run the two tests —
+      then let the tests dictate the deal.</p>
+
+      <div class="row">
+        <div class="col" style="flex:1.6">
+          <div class="deal panel" style="margin:0;padding:18px 20px" id="deal"></div>
+          <div id="feedback"></div>
+          <div id="acts" class="center" style="margin-top:12px"></div>
+          <p class="note center" id="progress"></p>
+        </div>
+        <div class="col">
+          <h3 style="margin:0 0 2px">Your portfolio</h3>
+          <p class="scoreline" id="scoreline">Score 0</p>
+          <div class="bcg" id="bcg"></div>
+          <div class="bcg__axes">columns: relative market share (high | low) · rows: market growth (high above, low below)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🎓 What this teaches</h2>
+      <p class="muted"><strong>Framework — the better-off test, the ownership test, and portfolio
+      logic.</strong> Corporate strategy is deciding which businesses to be in and how to own them.
+      Two questions do most of the work. <strong>Better off:</strong> does the parent make this
+      business more valuable than it would be on its own (or vice versa)? If not, walk — whatever the
+      growth story. <strong>Ownership:</strong> if there is value, do you need to <em>own</em> the
+      business to capture it, or would a contract or alliance do? Full acquisition is the most
+      expensive, least reversible way to capture value — it has to earn its place.</p>
+      <p class="muted">Vertical integration is the special case where the "market" you'd replace is a
+      supplier or channel: integrate when that market <em>fails</em> (few suppliers, hold-up risk,
+      specific investments — Ferrero's hazelnuts), not when it works (commodity packaging). And the
+      portfolio view (<strong>BCG</strong>, <strong>Ashridge parenting fit</strong>) asks whether the
+      collection makes sense: cash generators funding stars, every business better off under this
+      parent. Sprawl that fails those tests trades at a <strong>conglomerate discount</strong> —
+      Vista Outdoor's lesson.</p>
+      <div class="reflect">
+        <h3>🧭 Take it to class</h3>
+        <ul>
+          <li>Which deal tempted you most against the tests' advice — and what was the seduction:
+          growth, fear, or a banker's "synergy" slide?</li>
+          <li>Ferrero bought a hazelnut supplier; most firms just sign contracts for inputs. Using the
+          hazelnut vs packaging deals here, when exactly does a supply contract stop being enough?</li>
+          <li>Vista Outdoor diversified from ammunition into bike helmets and paddle boards — then
+          retailers boycotted everything. Which test did that portfolio fail, and could these two
+          tests have caught the CSR risk?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

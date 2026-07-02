@@ -3,5 +3,6 @@
 Platforms, network effects and ecosystems: why digital competition tips toward winner-take-most.
 
 ## Games
-- **[🟡 Platform Pac-Maze](platform-pac-maze/)** — grow a connected network of users, capture the
-  value, and pivot to fend off disruptors before they erode it. ([spec](platform-pac-maze/SPEC.md))
+- **[📱 Platform Wars](platform-wars/)** — balance both sides of a delivery platform's network,
+  out-grow a funded rival, and switch from subsidising to monetising at the right moment.
+  ([spec](platform-wars/SPEC.md))

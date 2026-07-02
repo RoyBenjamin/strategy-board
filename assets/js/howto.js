@@ -4,8 +4,8 @@
 
    Short, scannable instructions before play, plus the strategy
    idea the game exists to teach ("advance organizer"): telling
-   players what to watch for BEFORE they play is what turns an
-   arcade run into a strategy lesson.
+   players what to watch for BEFORE they play is what turns a
+   game run into a strategy lesson.
 
      import { mountHowTo } from "../../../assets/js/howto.js";
      mountHowTo({

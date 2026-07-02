@@ -10,14 +10,14 @@ import { mountHowTo } from "../../../assets/js/howto.js";
 
 mountHowTo({
   type: "simulation",
-  goal: "Out-earn a rival who reacts to every price you set.",
+  goal: "Out-earn a rival who reacts to every price you set — then prove you can read one blind.",
   steps: [
     "Pick your <strong>rival's strategy</strong> in the panel below — each one reacts differently.",
     "Set your price with the slider (£5 cost floor) and <strong>play the round</strong>.",
     "Watch the chart: cumulative profit for you vs the rival, round by round.",
-    "Play ~10 rounds, then switch rival and try the same pricing — same moves, different outcome.",
+    "Then take the <strong>🎲 Mystery rival</strong> challenge: probe with deliberate price moves, and identify its hidden reaction rule.",
   ],
-  playingWell: "You've worked out the rival's reaction rule and are choosing to cooperate or punish deliberately — not just grabbing share this round.",
+  playingWell: "In mystery mode you design probes — cooperate, then undercut once, then forgive — and the responses tell you who you're facing before round six.",
   idea: "<strong>Competitive dynamics / the repeated prisoner's dilemma</strong> — your profit depends on the rival's response, so the real question isn't \"what price?\" but \"what will they do next round if I set it?\"",
 });
 
@@ -55,8 +55,18 @@ const OPPONENTS = {
 };
 
 let opponentKey = "titfortat";
+let mysteryKey = null;      // the hidden strategy when playing the mystery rival
+let mysteryGuessed = false;
 let history = [];   // {you, rival, qYou, qRival, profitYou, profitRival}
 let youTotal = 0, rivalTotal = 0;
+
+const MYSTERY = "mystery";
+const MIN_PROBE_ROUNDS = 4;
+
+/** the strategy actually driving the rival this game */
+function activeStrategy() {
+  return opponentKey === MYSTERY ? OPPONENTS[mysteryKey] : OPPONENTS[opponentKey];
+}
 
 const chart = new LineChart($("#chart"), {
   series: [
@@ -69,9 +79,10 @@ const getPrice = slider($("#priceSlider"), {
   label: "💷 Your price", min: PMIN, max: PMAX, value: 12, step: 0.5, suffix: " £",
 });
 
-// opponent picker
+// opponent picker (the four known strategies + the mystery challenge)
 const picker = $("#opponentPicker");
-Object.entries(OPPONENTS).forEach(([key, o]) => {
+const PICKS = [...Object.entries(OPPONENTS), [MYSTERY, { name: "Mystery rival", emoji: "🎲" }]];
+PICKS.forEach(([key, o]) => {
   picker.appendChild(
     el("button", {
       class: "btn" + (key === opponentKey ? " primary" : ""),
@@ -82,9 +93,51 @@ Object.entries(OPPONENTS).forEach(([key, o]) => {
 });
 function syncPicker() {
   [...picker.children].forEach((b, i) => {
-    b.classList.toggle("primary", Object.keys(OPPONENTS)[i] === opponentKey);
+    b.classList.toggle("primary", PICKS[i][0] === opponentKey);
   });
-  $("#opponentDesc").textContent = OPPONENTS[opponentKey].desc;
+  $("#opponentDesc").textContent = opponentKey === MYSTERY
+    ? (mysteryGuessed
+        ? `Revealed: ${activeStrategy().emoji} ${activeStrategy().name}. ${activeStrategy().desc}`
+        : `Reaction rule hidden. Design probing moves — cooperate high, undercut once, forgive — and watch how it answers. After ${MIN_PROBE_ROUNDS} rounds you can name it.`)
+    : OPPONENTS[opponentKey].desc;
+  renderGuess();
+}
+
+/* ---- mystery-rival identification ---- */
+function renderGuess() {
+  const area = $("#guessArea");
+  if (opponentKey === MYSTERY && mysteryGuessed) return;  // keep the reveal on screen
+  area.innerHTML = "";
+  if (opponentKey !== MYSTERY) return;
+  if (history.length < MIN_PROBE_ROUNDS) {
+    area.appendChild(el("p", { class: "note" },
+      [`🔎 Identify the rival after round ${MIN_PROBE_ROUNDS} — ${Math.max(0, MIN_PROBE_ROUNDS - history.length)} more round(s) of probing to go.`]));
+    return;
+  }
+  area.appendChild(el("p", { class: "note", style: "margin:0 0 6px" },
+    ["🔎 You've seen enough reactions. Who are you playing?"]));
+  Object.entries(OPPONENTS).forEach(([key, o]) => {
+    area.appendChild(el("button", { class: "btn", style: "margin:4px", onclick: () => guess(key) },
+      [`${o.emoji} ${o.name}`]));
+  });
+}
+
+function guess(key) {
+  mysteryGuessed = true;
+  const truth = OPPONENTS[mysteryKey];
+  const right = key === mysteryKey;
+  const area = $("#guessArea");
+  area.innerHTML = "";
+  area.appendChild(el("div", { class: "feedback " + (right ? "good" : "bad") }, [
+    el("strong", {}, [right ? "✅ Identified. " : `❌ It was ${truth.emoji} ${truth.name}. `]),
+    document.createTextNode(
+      (right
+        ? `You read the reaction function from behaviour alone — `
+        : `Compare the rounds where you undercut with what came next — `) +
+      `this is the session's real skill: predicting a competitor's response (the AMC logic — is the rival aware, motivated and capable of hitting back?) before you commit to a move. ` +
+      `Keep playing: the rival is now revealed, so test how you'd price against it knowingly.`),
+  ]));
+  syncPicker();
 }
 
 function shares(pYou, pRival) {
@@ -97,7 +150,7 @@ function shares(pYou, pRival) {
 
 function playRound() {
   const pYou = getPrice();
-  const pRival = clamp(OPPONENTS[opponentKey].move(history), COST, PMAX);
+  const pRival = clamp(activeStrategy().move(history), COST, PMAX);
   const { qYou, qRival } = shares(pYou, pRival);
   const profitYou = (pYou - COST) * qYou;
   const profitRival = (pRival - COST) * qRival;
@@ -114,14 +167,19 @@ function playRound() {
   $("#roundInfo").textContent =
     `Round ${history.length}: you £${pYou.toFixed(1)} vs rival £${pRival.toFixed(1)} · ` +
     `round profit £${Math.round(profitYou)} vs £${Math.round(profitRival)} · ${lead}.`;
+  renderGuess();
 }
 
 function reset() {
   history = []; youTotal = 0; rivalTotal = 0;
+  mysteryGuessed = false;
+  const keys = Object.keys(OPPONENTS);
+  mysteryKey = keys[Math.floor(Math.random() * keys.length)];
   chart.reset();
   $("#youTotal").textContent = "0";
   $("#rivalTotal").textContent = "0";
   $("#roundInfo").textContent = "";
+  renderGuess();
 }
 
 $("#playBtn").addEventListener("click", playRound);

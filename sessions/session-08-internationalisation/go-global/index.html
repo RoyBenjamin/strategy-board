@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌍 Go Global</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <style>
+    /* Game-local layout only — colours/fonts come from theme tokens. */
+    .case__tag {
+      display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; border: 1px solid var(--rule-2); padding: 2px 8px; margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .case h3 { margin: 0 0 6px; font-size: 20px; }
+    .evidence { margin: 10px 0 4px; padding-left: 20px; }
+    .evidence li { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 5px 0; }
+    .decision { margin: 16px 0 4px; }
+    .decision h4 { margin: 0 0 8px; font-size: 14.5px; }
+    .decision .hintline { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin: 0 0 6px; }
+    .feedback { border-left: 4px solid var(--rule-2); padding: 10px 14px; margin: 14px 0; font-size: 14.5px; line-height: 1.55; }
+    .feedback.good { border-color: var(--good); background: rgba(14,107,87,0.07); }
+    .feedback.bad  { border-color: var(--bad);  background: rgba(178,58,46,0.07); }
+    .feedback.flat { border-color: var(--rule-2); background: var(--paper-3); }
+    .scoreline { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">🌍 Go Global</span>
+      <span class="crumbs"><a href="../../../index.html">← Board</a> · S08 · Framework</span>
+    </div>
+
+    <div class="panel">
+      <h2>Six border crossings. Match the strategy to the market.</h2>
+      <p class="muted">Each round, a company weighs a foreign market. Read the evidence, then make the
+      three calls every internationalisation decision comes down to: <strong>strategy posture</strong>
+      (integration vs responsiveness), <strong>entry mode</strong> (how much commitment), and
+      <strong>timing</strong>. The evidence — not the excitement — should pick the answer.</p>
+
+      <div class="case panel" style="margin:0 0 6px;padding:18px 20px" id="case"></div>
+      <p class="scoreline center" id="scoreline">Score 0</p>
+      <div id="feedback"></div>
+      <div id="acts" class="center" style="margin-top:12px"></div>
+      <p class="note center" id="progress"></p>
+    </div>
+
+    <div class="panel">
+      <h2>🎓 What this teaches</h2>
+      <p class="muted"><strong>Framework — the integration–responsiveness grid, entry modes, and
+      where/when to enter.</strong> International expansion pulls a firm two ways at once: pressure for
+      <strong>global integration</strong> (scale, one brand, one supply chain) and pressure for
+      <strong>local responsiveness</strong> (tastes, regulation, channels). Where a market sits on
+      those two pressures picks the posture: <strong>international</strong> (export what works at
+      home), <strong>multidomestic</strong> (adapt deeply, country by country),
+      <strong>global</strong> (standardise everywhere), or <strong>transnational</strong> (both at
+      once — powerful but expensive to run).</p>
+      <p class="muted">Entry modes are a <strong>commitment ladder</strong> — export → licensing /
+      franchising → joint venture → wholly-owned — trading control and upside against risk and
+      reversibility. The right rung depends on the barrier: regulation may force a partner, service
+      needs may force presence, a working export channel may make ownership pointless. And timing is a
+      real decision: windows close, but under policy uncertainty <em>waiting is an option with
+      value</em>. Zara's mix — company-owned stores where it can, joint ventures and franchises where
+      distance or rules demand it — is this whole game in one company.</p>
+      <div class="reflect">
+        <h3>🧭 Take it to class</h3>
+        <ul>
+          <li>Zara owns its stores in Spain and Germany but entered India through a joint venture.
+          Which evidence bullets in this game map to that split — and what would make Zara switch
+          modes in a market later?</li>
+          <li>Pick the scenario where you chose the wrong entry mode. What one fact in the evidence,
+          if changed, would have made your answer right? That fact is the decision's real driver.</li>
+          <li>The exit wave from Russia in 2022 showed entries running in reverse. Which entry modes
+          made exit fastest — and should exit-ease change how you enter in the first place?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
