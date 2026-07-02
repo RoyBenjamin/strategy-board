@@ -4,5 +4,6 @@ Corporate scope: how far up/down the value chain to integrate, and whether to di
 businesses.
 
 ## Games
-- **[🧱 Portfolio Tetris](portfolio-tetris/)** — drop businesses into your portfolio; only
-  well-fitting, parent-advantaged pieces clear, and sprawl tops you out. ([spec](portfolio-tetris/SPEC.md))
+- **[🏗️ Portfolio Architect](portfolio-architect/)** — eight deals cross your desk; run the
+  better-off and ownership tests on each, then acquire, partner or walk — and watch the portfolio
+  build on a live BCG grid. ([spec](portfolio-architect/SPEC.md))

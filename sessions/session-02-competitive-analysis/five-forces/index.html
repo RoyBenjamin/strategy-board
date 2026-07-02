@@ -15,8 +15,13 @@
 
     <div class="panel">
       <h2>How attractive is this industry?</h2>
-      <p class="muted">Start from a real industry, or build your own profile from scratch.</p>
+      <div class="chips" id="modes" style="margin-bottom:6px">
+        <button class="chip sel" id="modeSandbox">🧪 Sandbox</button>
+        <button class="chip" id="modeChallenge">🎯 Analyst challenge</button>
+      </div>
+      <p class="muted" id="modeIntro">Start from a real industry, or build your own profile from scratch.</p>
 
+      <div id="challengeCase" style="display:none"></div>
       <div class="chips" id="presets"></div>
       <p class="note" id="presetNote" style="margin:4px 0 10px"></p>
 
@@ -33,6 +38,8 @@
           <p id="verdict" class="note" style="margin-top:16px"></p>
         </div>
       </div>
+      <div id="challengeActs" class="center" style="margin-top:8px"></div>
+      <div id="challengeFeedback"></div>
     </div>
 
     <div class="panel">

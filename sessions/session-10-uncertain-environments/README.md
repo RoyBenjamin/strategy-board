@@ -3,5 +3,5 @@
 Making commitments under deep uncertainty: scenarios, real options, and flexibility vs commitment.
 
 ## Games
-- **[☄️ Scenario Storm](scenario-storm/)** — diagnose the environment, pick the matching strategy
-  style, and survive a storm of uncertain shocks. ([spec](scenario-storm/SPEC.md))
+- **[🧭 Strategy Compass](strategy-compass/)** — diagnose six environments: judge the residual
+  uncertainty, then pick the strategy style each one rewards. ([spec](strategy-compass/SPEC.md))

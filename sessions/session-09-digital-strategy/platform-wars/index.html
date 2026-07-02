@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📱 Platform Wars</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <style>
+    /* Game-local layout only — colours/fonts come from theme tokens. */
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 4px; }
+    .stat {
+      flex: 1; min-width: 105px; border: 1px solid var(--rule-2); padding: 8px 10px;
+      background: var(--paper-3); text-align: center;
+    }
+    .stat .k { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .stat .v { display: block; font-family: var(--display); font-weight: 800; font-size: 20px; margin-top: 2px; }
+    .eventbox {
+      border: 1.5px solid var(--ink); border-radius: var(--radius);
+      padding: 12px 16px; margin: 0 0 10px; background: var(--paper-3);
+      font-size: 15px; line-height: 1.5;
+    }
+    .budgetline { font-family: var(--mono); font-size: 12.5px; margin: 8px 0 2px; }
+    .budgetline strong { color: var(--simulation); }
+    .feedback { border-left: 4px solid var(--rule-2); padding: 10px 14px; margin: 14px 0; font-size: 14.5px; line-height: 1.6; }
+    .feedback.good { border-color: var(--good); background: rgba(14,107,87,0.07); }
+    .feedback.bad  { border-color: var(--bad);  background: rgba(178,58,46,0.07); }
+    .feedback.flat { border-color: var(--rule-2); background: var(--paper-3); }
+  </style>
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">📱 Platform Wars</span>
+      <span class="crumbs"><a href="../../../index.html">← Board</a> · S09 · Simulation</span>
+    </div>
+
+    <div class="panel">
+      <h2>Two years to tip the market — or be tipped out of it.</h2>
+      <p class="muted">You run <strong>DishDash</strong>, a food-delivery platform (think early
+      Just Eat). Restaurants join where the diners are; diners come where the restaurants are; and
+      funded rival <strong>Foodio</strong> wants both. Each quarter, split your budget across the two
+      sides of the network and your product moat — and decide how hard to monetise with the
+      <strong>take rate</strong>.</p>
+
+      <div class="row">
+        <div class="col">
+          <div class="eventbox" id="eventBox"></div>
+          <div id="alloc"></div>
+          <p class="budgetline" id="budgetLine"></p>
+          <div class="center" style="margin-top:10px">
+            <button class="btn primary" id="playBtn">Run the quarter ▶</button>
+          </div>
+          <p class="note center" id="progress"></p>
+        </div>
+        <div class="col">
+          <div class="stats">
+            <div class="stat"><span class="k">Diners</span><span class="v" id="stDiners">–</span></div>
+            <div class="stat"><span class="k">Restaurants</span><span class="v" id="stRest">–</span></div>
+            <div class="stat"><span class="k">Market share</span><span class="v" id="stShare">–</span></div>
+            <div class="stat"><span class="k">Cum. profit</span><span class="v" id="stProfit">–</span></div>
+          </div>
+          <canvas id="chart" style="width:100%;height:200px"></canvas>
+          <p class="note center">Active diners (thousands): you vs Foodio</p>
+        </div>
+      </div>
+      <div id="feedback"></div>
+      <div id="acts" class="center"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🎓 What this teaches</h2>
+      <p class="muted"><strong>Framework — network effects, two-sided platforms, and value capture in
+      digital strategy.</strong> A platform's product is its <em>other users</em>: each restaurant
+      makes the app better for diners, each diner makes it better for restaurants. That loop creates
+      <strong>increasing returns</strong> — growth compounds, markets tip toward winner-take-most, and
+      the biggest strategic sin is starving one side of the network (a thousand diners staring at
+      twelve restaurants churn, no matter how good your code is).</p>
+      <p class="muted">The second lesson is the gap between <strong>creating</strong> value and
+      <strong>capturing</strong> it. The take rate is the capture dial: turn it too early and you tax
+      the very growth loop you're subsidising — restaurants defect to the cheaper rival and the
+      flywheel reverses. Turn it too late and you've built a beautiful network for whoever acquires
+      you. That tension — subsidise now vs monetise now, and the merger endgame when nobody tips the
+      market — is the <strong>Just Eat / Takeaway.com</strong> story this session's coursework is
+      built on.</p>
+      <div class="reflect">
+        <h3>🧭 Take it to class</h3>
+        <ul>
+          <li>Find the quarter where your growth loop was strongest. Which side was the binding
+          constraint just before it — and what does that say about where the next pound should go?</li>
+          <li>Just Eat charged restaurants commission from early on, while rivals subsidised harder.
+          Using the take-rate dial you just played with, when is early monetisation defensible?</li>
+          <li>If neither platform tips the market, the game ends in consolidation — as Just Eat and
+          Takeaway.com concluded in 2020. At what point in your playthrough would merging have become
+          the rational move, and who had the leverage?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

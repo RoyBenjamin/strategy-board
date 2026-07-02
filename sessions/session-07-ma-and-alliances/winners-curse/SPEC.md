@@ -1,7 +1,6 @@
 # ⚔️ Winner's Curse — Spec
 
-> Target repo path: `sessions/session-07-ma-and-alliances/winners-curse/`. Engine: **simulation** (vermilion). Uses `sim.js` `LineChart` + `ui.js` (no arcade engine needed).
-> Refines the planned "Deal or Alliance?" into a round-based simulation with a retro game-show skin.
+> Repo path: `sessions/session-07-ma-and-alliances/winners-curse/`. Type: **simulation** (vermilion). Uses `sim.js` `LineChart` + `ui.js`.
 
 **Session:** 7 · Mergers, acquisitions and alliances
 **Game style:** Round-based decision simulation · **Retro homage: 80s TV bidding game-show (_The Price Is Right_ "Contestants' Row" energy) on an arcade board**
@@ -36,11 +35,11 @@ Bid **below** your estimate, walk away from hot multi-bidder auctions, and **all
 Mouse + keyboard; countdown is optional drama, never a skill gate; reduced-motion calms the stamp/flash.
 
 ## ✅ Status / TODO
-- [ ] Round loop (signal → bid → reveal → cumulative chart)
-- [ ] Rival bots scale with `n`; σ rises across rounds
-- [ ] Acquire/Ally/Walk options; integration-drag rounds
-- [ ] Rational-shading feedback vs player's bid
-- [ ] Debrief: winner's curse + acquire-vs-ally; Microsoft–Activision / Daimler–Chrysler tie-ins
+- [x] Round loop (signal → bid → reveal → cumulative chart)
+- [x] Rival bots scale with `n`; σ rises across rounds
+- [x] Acquire/Ally/Walk options; integration-drag rounds
+- [x] Rational-shading feedback vs player's bid (per-round benchmark line)
+- [x] Debrief: winner's curse + acquire-vs-ally; Microsoft–Activision / Daimler–Chrysler tie-ins
 
 ## games.json entry
 ```jsonc

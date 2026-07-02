@@ -124,10 +124,19 @@ function setProgress() {
 }
 
 /* ---- resolve a choice ---- */
+/** Heuristic disciplined-bid benchmark: shade below 100% of the estimate,
+    harder as rivals multiply and estimates get noisier. */
+function benchmarkPct(n, sigma) {
+  return clamp(Math.round(97 - 4 * n - sigma / 4), 60, 92);
+}
+
 function resolve(choice) {
   const { V, signal, rivals, drag } = round;
   const rivalMax = rivals.length ? Math.max(...rivals) : -Infinity;
   let payoff = 0, cls = "flat", html = "";
+  const bench = benchmarkPct(round.n, round.sigma);
+  const benchLine = ` <span class="note">📐 Benchmark: with ${round.n} rival${round.n > 1 ? "s" : ""} and ±${round.sigma} noise, ` +
+    `a disciplined bidder shades to ~${bench}% of the estimate — you ${choice === "acquire" ? `bid ${getPct()}%` : `were at ${getPct()}%`}.</span>`;
 
   if (choice === "walk") {
     const wouldWin = signal * getPct() / 100 >= rivalMax;
@@ -179,7 +188,7 @@ function resolve(choice) {
   total = Math.round(total * 10) / 10;
   chart.push([total]);
   $("#reveal").className = "reveal " + cls;
-  $("#reveal").innerHTML = html;
+  $("#reveal").innerHTML = html + (choice === "ally" ? "" : "<br>" + benchLine);
   updateStats();
   renderActs();
 }

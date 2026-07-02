@@ -17,6 +17,11 @@ Each round the player sets a price; a selectable AI rival sets its price via a h
 (Tit-for-tat, Cutthroat, Gentleman, Grim trigger). Cumulative profit for both firms is charted so
 patterns of cooperation/defection become visible over many rounds.
 
+**🎲 Mystery rival mode:** the rival's reaction rule is drawn at random and hidden. The player
+designs probing price moves (cooperate high, undercut once, forgive) and, after four rounds, names
+the strategy. Feedback ties the identification skill to the session's **AMC framework** (predicting
+competitor responses). After the reveal, play continues against the now-known rival.
+
 ## 📥 Inputs & 📤 outputs / scoring
 - **Inputs:** your price each round (£5–£20); chosen rival strategy.
 - **Model:** logit market-share on price (cheaper wins share), total market shrinks with average
@@ -30,5 +35,5 @@ Gentleman" temptation is exactly the prisoner's-dilemma trap.
 
 ## ✅ Status / TODO
 - [x] Playable with four rival strategies
-- [ ] Add a fixed-round tournament with a final score & "what the rival was thinking" reveal
+- [x] 🎲 Mystery rival mode — identify the hidden reaction rule from behaviour (AMC tie-in)
 - [ ] Optional capacity/quantity competition (Cournot) variant

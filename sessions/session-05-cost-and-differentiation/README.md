@@ -4,5 +4,6 @@ Porter's generic strategies: compete on cost, on differentiation — and the dan
 the middle".
 
 ## Games
-- **[👾 Margin Invaders](margin-invaders/)** — defend your WTP–cost gap against waves of low-cost and
-  premium entrants; commit to a position or get squeezed. ([spec](margin-invaders/SPEC.md))
+- **[⚖️ Stuck in the Middle?](stuck-in-the-middle/)** — run Sky Airline for eight quarters between
+  LATAM and JetSMART; every move shifts your WTP and cost, and only a committed lane widens the
+  wedge. ([spec](stuck-in-the-middle/SPEC.md))

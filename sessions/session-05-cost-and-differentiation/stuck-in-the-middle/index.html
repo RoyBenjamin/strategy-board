@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚖️ Stuck in the Middle?</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <style>
+    /* Game-local layout only — colours/fonts come from theme tokens. */
+    .sticks { display: flex; justify-content: space-around; gap: 18px; margin: 18px 0 6px; }
+    .stick { flex: 1; max-width: 150px; text-align: center; }
+    .stick__col {
+      position: relative; height: 240px; margin: 0 auto; width: 64px;
+      border-left: 1px dashed var(--rule-2); border-right: 1px dashed var(--rule-2);
+      background: var(--paper-3);
+    }
+    .stick__seg { position: absolute; left: 0; right: 0; transition: top .3s ease, height .3s ease; }
+    .stick__seg.surplus { background: color-mix(in srgb, var(--quiz) 30%, var(--paper)); }
+    .stick__seg.margin  { background: var(--good); }
+    .stick__seg.cost    { background: var(--rule-2); }
+    .stick__name { font-family: var(--display); font-weight: 700; font-size: 14px; margin-top: 8px; }
+    .stick__gap  { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .stick--you .stick__name { color: var(--simulation); }
+    .stick__mark {
+      position: absolute; left: -6px; right: -6px; border-top: 2px solid var(--ink);
+      font-family: var(--mono); font-size: 10px; text-align: right; transition: top .3s ease;
+    }
+    .stick__mark span { position: relative; top: -16px; background: var(--paper); padding: 0 2px; }
+    .legend { display: flex; gap: 16px; justify-content: center; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; }
+    .move { display: block; width: 100%; text-align: left; }
+    .move small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }
+    .eventbox {
+      border: 1.5px solid var(--ink); border-radius: var(--radius);
+      padding: 12px 16px; margin: 0 0 14px; background: var(--paper-3);
+      font-size: 15px; line-height: 1.5;
+    }
+    .eventbox strong { font-family: var(--display); }
+    .feedback { border-left: 4px solid var(--rule-2); padding: 10px 14px; margin: 14px 0; font-size: 14.5px; line-height: 1.55; }
+    .feedback.good { border-color: var(--good); background: rgba(14,107,87,0.07); }
+    .feedback.bad  { border-color: var(--bad);  background: rgba(178,58,46,0.07); }
+    .feedback.flat { border-color: var(--rule-2); background: var(--paper-3); }
+  </style>
+</head>
+<body class="game-shell">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="brand">⚖️ Stuck in the Middle?</span>
+      <span class="crumbs"><a href="../../../index.html">← Board</a> · S05 · Simulation</span>
+    </div>
+
+    <div class="panel">
+      <h2>Run Sky Airline for two years. Don't get squeezed.</h2>
+      <p class="muted">You're the CEO of <strong>Sky Airline</strong>, Chile's #2 carrier. Above you:
+      full-service <strong>LATAM</strong>. Below you (soon): ultra-low-cost <strong>JetSMART</strong>.
+      Each quarter you make <em>one</em> strategic move — every move shifts your
+      <strong>WTP</strong> (what customers will pay) and your <strong>cost</strong> per seat.</p>
+
+      <div class="row">
+        <div class="col">
+          <div class="eventbox" id="eventBox"></div>
+          <div id="moves"></div>
+          <div id="feedback"></div>
+          <div id="acts" class="center" style="margin-top:12px"></div>
+          <p class="note center" id="progress"></p>
+        </div>
+        <div class="col">
+          <div class="sticks" id="sticks"></div>
+          <div class="legend">
+            <span><i style="background:color-mix(in srgb, var(--quiz) 30%, var(--paper))"></i>customer surplus (WTP−price)</span>
+            <span><i style="background:var(--good)"></i>your margin (price−cost)</span>
+            <span><i style="background:var(--rule-2)"></i>cost</span>
+          </div>
+          <hr class="sep" />
+          <canvas id="chart" style="width:100%;height:190px"></canvas>
+          <p class="note center">Cumulative profit ($m)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🎓 What this teaches</h2>
+      <p class="muted"><strong>Framework — the value stick &amp; Porter's generic strategies.</strong>
+      Competitive advantage isn't the price you charge; it's the size of the wedge you create between
+      what customers will pay (<strong>WTP</strong>) and what it costs you to serve them. Price only
+      divides that wedge between you and the customer. You widen it with <strong>one</strong> engine:
+      <strong>cost leadership</strong> (drive cost down faster than WTP falls) or
+      <strong>differentiation</strong> (lift WTP faster than cost rises).</p>
+      <p class="muted">The two engines pull against each other. Cost moves make you look more generic;
+      premium moves inflate your cost base. Alternate between them and you pay both penalties at once —
+      the wedge thins and you're <strong>"stuck in the middle"</strong>: undercut by JetSMART,
+      out-classed by LATAM. That's the exact dilemma from the <strong>Sky Airline case</strong>: when an
+      even-lower-cost entrant arrives, the incumbent must deepen its commitment, not hedge it.</p>
+      <div class="reflect">
+        <h3>🧭 Take it to class</h3>
+        <ul>
+          <li>Replay once as a committed cost leader and once deliberately alternating lanes. Compare
+          final wedges — where does the "stuck" penalty show up in a real income statement?</li>
+          <li>Sky migrated from full-service to low-cost <em>before</em> JetSMART arrived. Using the
+          game's logic, why was moving early cheaper than moving late?</li>
+          <li>IKEA is often called both cheap <em>and</em> differentiated. After playing, is that a
+          refutation of "stuck in the middle" — or one engine (cost) with a distinctive wrapper?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

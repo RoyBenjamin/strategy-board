@@ -37,7 +37,12 @@ To keep a new game on-brand, lean on the shared classes (`.panel`, `.score-badge
   (`mountHowTo()` from `howto.js`: goal · 3–4 steps · what good play looks like · the strategy idea
   to watch for) and a **debrief panel** at the bottom (`🎓 What this teaches` + `🧭 Take it to class`
   reflection questions). Priming what to notice before play, and forcing transfer to real cases after
-  it, is what turns an arcade run into a strategy lesson.
+  it, is what turns a game run into a strategy lesson.
+- **Thinking-first, turn-based play.** Games test judgement, not reflexes: the player reads evidence
+  or a situation, makes a strategic call, and gets scored, explained feedback grounded in the
+  session's cases. No real-time/twitch mechanics — an earlier arcade generation (Space Invaders /
+  Tetris / Frogger / Pac-Man / Asteroids homages) was replaced because reflex play crowded out the
+  strategy thinking.
 
 ## Folder layout
 ```
@@ -91,8 +96,9 @@ A session with an empty `games: []` array automatically shows a "coming soon" ca
   instructions card after the `.topbar`; steps accept inline HTML for `.kbd` key hints.
 - **`sim.js`** — `clamp`, `lerp`, and `LineChart` (a small canvas chart, no external lib). Use for
   decision simulations that plot something over rounds/time.
-- **`quiz.js`** — `runQuiz(mount, questions)`. Feed an array of `{prompt, options, answer, explain}`.
-  Handles rendering, scoring, feedback and a results screen.
+- **`quiz.js`** — `runQuiz(mount, questions)`. Feed an array of `{prompt, options, answer, explain}`
+  (plus an optional `tag` per question — when present, the results screen adds a per-tag breakdown
+  and names the weakest topic). Handles rendering, scoring, feedback and a results screen.
 
 ## Path depth gotcha
 Games sit three levels deep (`sessions/<session>/<game>/`), so they reference shared assets with

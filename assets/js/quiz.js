@@ -12,8 +12,9 @@
        prompt: "Scenario text...",
        options: ["A", "B", "C"],
        answer: 1,                 // index of the correct option
-       explain: "Why B is right." // shown after answering
-     }
+       explain: "Why B is right.",// shown after answering
+       tag: "Imitability"         // optional topic tag — when any question
+     }                            // has one, results show a per-tag breakdown
    ============================================================ */
 
 import { el, $ } from "./ui.js";
@@ -22,6 +23,7 @@ export function runQuiz(mount, questions, { onFinish } = {}) {
   let i = 0;
   let score = 0;
   const total = questions.length;
+  const tags = {};   // tag -> {right, total}
 
   function render() {
     mount.innerHTML = "";
@@ -43,6 +45,11 @@ export function runQuiz(mount, questions, { onFinish } = {}) {
     function choose(idx) {
       const correct = idx === q.answer;
       if (correct) score++;
+      if (q.tag) {
+        tags[q.tag] = tags[q.tag] || { right: 0, total: 0 };
+        tags[q.tag].total++;
+        if (correct) tags[q.tag].right++;
+      }
       buttons.forEach((b, bi) => {
         b.disabled = true;
         if (bi === q.answer) b.classList.add("correct");
@@ -71,6 +78,27 @@ export function runQuiz(mount, questions, { onFinish } = {}) {
       pct >= 80 ? "🏆 Boardroom-ready." :
       pct >= 50 ? "📈 Solid — review the misses." :
                   "📚 Worth another pass through the framework.";
+
+    // per-tag breakdown (only when questions carry tags)
+    const tagEntries = Object.entries(tags);
+    let tagBlock = null;
+    if (tagEntries.length) {
+      const weakest = tagEntries
+        .map(([t, r]) => [t, r.right / r.total])
+        .sort((a, b) => a[1] - b[1])[0];
+      tagBlock = el("div", { style: "margin:10px 0 4px" }, [
+        el("p", { class: "note", style: "margin:0 0 4px" }, ["Breakdown by topic:"]),
+        el("p", { class: "muted", style: "margin:0" }, [
+          tagEntries.map(([t, r]) => `${t} ${r.right}/${r.total}`).join(" · "),
+        ]),
+        weakest[1] < 1
+          ? el("p", { class: "muted", style: "margin:6px 0 0" }, [
+              `🔎 Weakest link: ${weakest[0]} — that's the gate to re-read before class.`,
+            ])
+          : null,
+      ]);
+    }
+
     mount.appendChild(
       el("div", { class: "panel center" }, [
         el("h2", {}, ["Results"]),
@@ -79,10 +107,11 @@ export function runQuiz(mount, questions, { onFinish } = {}) {
           el("span", { class: "lbl" }, [`${pct}%`]),
         ]),
         el("p", { class: "muted" }, [verdict]),
-        el("button", { class: "btn", onclick: () => { i = 0; score = 0; render(); } }, ["↺ Try again"]),
+        tagBlock,
+        el("button", { class: "btn", onclick: () => { i = 0; score = 0; for (const k in tags) delete tags[k]; render(); } }, ["↺ Try again"]),
       ])
     );
-    onFinish && onFinish({ score, total, pct });
+    onFinish && onFinish({ score, total, pct, tags });
   }
 
   render();

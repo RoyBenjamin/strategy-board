@@ -32,20 +32,20 @@ python3 -m http.server 8000
 | **2** | Competitive analysis: the traditional view | 🎯 [Five Forces Analyzer](sessions/session-02-competitive-analysis/five-forces/) | Framework |
 | **3** | Competitive dynamics | ⚔️ [Price War](sessions/session-03-competitive-dynamics/price-war/) | Simulation |
 | **4** | Resources and capabilities | 🧠 [VRIO Scenarios](sessions/session-04-resources-capabilities/vrio-quiz/) | Quiz |
-| **5** | Cost-based advantage & differentiation | 👾 [Margin Invaders](sessions/session-05-cost-and-differentiation/margin-invaders/) | Simulation |
-| **6** | Vertical integration & diversification | 🧱 [Portfolio Tetris](sessions/session-06-integration-diversification/portfolio-tetris/) | Framework |
+| **5** | Cost-based advantage & differentiation | ⚖️ [Stuck in the Middle?](sessions/session-05-cost-and-differentiation/stuck-in-the-middle/) | Simulation |
+| **6** | Vertical integration & diversification | 🏗️ [Portfolio Architect](sessions/session-06-integration-diversification/portfolio-architect/) | Framework |
 | **7** | Mergers, acquisitions & alliances | 💸 [Winner's Curse](sessions/session-07-ma-and-alliances/winners-curse/) | Simulation |
-| **8** | Strategies for internationalisation | 🐸 [Trade Routes](sessions/session-08-internationalisation/trade-routes/) | Framework |
-| **9** | Digital strategy | 🟡 [Platform Pac-Maze](sessions/session-09-digital-strategy/platform-pac-maze/) | Simulation |
-| **10** | Strategy in uncertain environments | ☄️ [Scenario Storm](sessions/session-10-uncertain-environments/scenario-storm/) | Simulation |
+| **8** | Strategies for internationalisation | 🌍 [Go Global](sessions/session-08-internationalisation/go-global/) | Framework |
+| **9** | Digital strategy | 📱 [Platform Wars](sessions/session-09-digital-strategy/platform-wars/) | Simulation |
+| **10** | Strategy in uncertain environments | 🧭 [Strategy Compass](sessions/session-10-uncertain-environments/strategy-compass/) | Framework |
 
 All nine sessions ship a playable game wrapped in a **learning sandwich**: a short **How to play**
 card up top (goal · steps · what good play looks like · the strategy idea to watch for), and a
 **debrief** below the game (🎓 what this teaches + 🧭 take-it-to-class reflection questions) that
 ties the play back to the framework and the session's cases.
-The retro arcade games (5, 6, 8, 9, 10) share a small canvas engine,
-[`assets/js/arcade.js`](assets/js/arcade.js) — fixed-timestep game loop, keyboard input, and
-theme-aware draw helpers. 🛠️
+Every game is **turn-based and thinking-first** — you read evidence, make a strategic call, and get
+scored, explained feedback grounded in the session's cases (Sky Airline vs JetSMART, Ferrero's
+hazelnuts, Zara, Just Eat / Takeaway.com…). No reflexes required. 🧠
 
 ---
 
