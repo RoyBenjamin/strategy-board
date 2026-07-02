@@ -9,6 +9,20 @@
 
 import { $, el } from "../../../assets/js/ui.js";
 import { fitCanvas, GameLoop, Keys, rect, text, beep, setMuted, isMuted, prefersReducedMotion } from "../../../assets/js/arcade.js";
+import { mountHowTo } from "../../../assets/js/howto.js";
+
+mountHowTo({
+  type: "simulation",
+  goal: "Reach critical mass before the disruptors erode your network.",
+  steps: [
+    "Move with <span class='kbd'>←</span><span class='kbd'>→</span><span class='kbd'>↑</span><span class='kbd'>↓</span> — every dot you eat is a user joining your platform.",
+    "<strong>Unbroken runs grow your multiplier</strong> (network effects); pause too long and the chain breaks — the multiplier resets.",
+    "You only <strong>bank</strong> value in the green <strong>capture ring</strong> (dot × multiplier); the interior just grows the network.",
+    "Power pellets are <strong>pivots</strong> (open API / envelop) — time one to eat a disruptor that's closing in.",
+  ],
+  playingWell: "You plan connected routes and cash the multiplier in the ring near its peak — instead of hoarding an unbanked network a ghost can erase.",
+  idea: "<strong>Network effects & value capture</strong> — digital value compounds with connection (increasing returns), but <em>creating</em> value isn't <em>capturing</em> it: position decides who banks what the network built.",
+});
 
 const MW = 19, MH = 13;
 const NODE = 10;

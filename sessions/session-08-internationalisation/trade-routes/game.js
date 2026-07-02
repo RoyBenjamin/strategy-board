@@ -15,6 +15,20 @@ import { $, el } from "../../../assets/js/ui.js";
 import {
   fitCanvas, GameLoop, Keys, rect, text, beep, setMuted, prefersReducedMotion,
 } from "../../../assets/js/arcade.js";
+import { mountHowTo } from "../../../assets/js/howto.js";
+
+mountHowTo({
+  type: "framework",
+  goal: "Get established abroad by matching posture, entry mode and timing to each market.",
+  steps: [
+    "Pick your <strong>strategy posture</strong> on the integration–responsiveness grid — it sets how your craft handles.",
+    "Pick an <strong>entry mode</strong> (export, license, JV, wholly-owned) — each grants an ability and a cost.",
+    "Cross the barrier lanes with <span class='kbd'>↑</span> <span class='kbd'>←</span> <span class='kbd'>→</span>; wait for the moving <strong>timing window</strong> — too early or too late costs you.",
+    "Market 2 is distant and demands local responsiveness — <strong>re-fit your setup</strong> before crossing again.",
+  ],
+  playingWell: "You change posture and mode between markets because the markets differ — fit banks more value than speed.",
+  idea: "The <strong>integration–responsiveness framework + entry modes</strong> — internationalisation succeeds when strategy, entry mode and timing all match the specific market (the Zara dilemma), not when one playbook is exported everywhere.",
+});
 
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 

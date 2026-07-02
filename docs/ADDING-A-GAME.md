@@ -29,6 +29,15 @@ import { runQuiz } from "../../../assets/js/quiz.js";          // quizzes
 
 Keep the asset paths as `../../../` (games are three folders deep).
 
+### The learning wrapper (required)
+Every game sandwiches the play between two things (the template has both stubbed):
+1. **A "How to play" card** at the top — call `mountHowTo({...})` from `game.js` with the goal,
+   3–4 short steps, what good play looks like, and the strategy idea to watch for. Short and
+   scannable; the card tells the player what to notice *before* they play.
+2. **A debrief panel** at the bottom of `index.html` — `🎓 What this teaches` (tie the mechanic back
+   to the framework and the session's cases) plus a `🧭 Take it to class` list of 2–3 reflection
+   questions that transfer the idea to real companies.
+
 ## 4. Register it on the hub
 Add an entry to the matching session's `games` array in `games.json`:
 ```jsonc

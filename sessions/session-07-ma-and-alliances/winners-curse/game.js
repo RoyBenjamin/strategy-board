@@ -10,6 +10,20 @@
 
 import { $, el, slider, fmt, cssVar } from "../../../assets/js/ui.js";
 import { clamp, LineChart } from "../../../assets/js/sim.js";
+import { mountHowTo } from "../../../assets/js/howto.js";
+
+mountHowTo({
+  type: "simulation",
+  goal: "End the auction season with positive acquirer value — mostly by not winning.",
+  steps: [
+    "Read your noisy <strong>estimate</strong>, the synergy type, and how many <strong>rival bidders</strong> you face.",
+    "Set your bid as a <strong>% of your estimate</strong> — shade below 100%, and shade harder as rivals multiply.",
+    "Choose <strong>Acquire</strong>, <strong>Ally</strong> (on flagged rounds) or <strong>Walk</strong>.",
+    "Watch the chart: your real payoff is <strong>V − price</strong>, revealed after each round.",
+  ],
+  playingWell: "Your win-rate is low but the deals you do win make money — and you ally when value is most uncertain.",
+  idea: "The <strong>winner's curse</strong> in common-value auctions — the winning bidder is usually the one who most over-estimated the target, so winning and overpaying are often the same event.",
+});
 
 const SYNERGIES = [
   "Cost synergies", "Revenue synergies", "Scale economies",

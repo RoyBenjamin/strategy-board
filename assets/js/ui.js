@@ -46,7 +46,9 @@ export function scoreColor(pct) {
 /**
  * Build a labelled slider and wire it up.
  * mount(parent, {label, min, max, value, step, suffix, onInput})
- * Returns a getter function for the current value.
+ * Returns a getter function for the current value; the getter also
+ * carries a `.set(v)` to move the slider programmatically (updates the
+ * readout without firing onInput — recompute yourself after setting).
  */
 export function slider(parent, { label, min = 0, max = 100, value = 50, step = 1, suffix = "", onInput }) {
   const valSpan = el("span", { class: "val" }, [String(value) + suffix]);
@@ -60,6 +62,10 @@ export function slider(parent, { label, min = 0, max = 100, value = 50, step = 1
     valSpan.textContent = input.value + suffix;
     onInput && onInput(read());
   });
+  read.set = (v) => {
+    input.value = v;
+    valSpan.textContent = input.value + suffix;
+  };
   parent.appendChild(field);
   return read;
 }

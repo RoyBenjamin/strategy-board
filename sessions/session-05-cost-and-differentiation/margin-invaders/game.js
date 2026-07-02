@@ -19,6 +19,20 @@ import {
   fitCanvas, GameLoop, Keys, rect, text, sprite, scanlines, aabb,
   beep, setMuted, isMuted, prefersReducedMotion,
 } from "../../../assets/js/arcade.js";
+import { mountHowTo } from "../../../assets/js/howto.js";
+
+mountHowTo({
+  type: "simulation",
+  goal: "Survive the entrant waves by defending your WTP − Cost gap.",
+  steps: [
+    "Move with <span class='kbd'>←</span> <span class='kbd'>→</span>, fire with <span class='kbd'>Space</span>.",
+    "<span class='kbd'>Z</span> = cost-cut shots (beat 🟢 low-cost entrants) · <span class='kbd'>X</span> = differentiation shots (beat 🔵 premium imitators).",
+    "Your <strong>gap bar is your shield and your life</strong> — entrants that get through shrink it.",
+    "Commit to <strong>one weapon</strong>: switching builds heat, and overheating = <em>stuck in the middle</em> (no fire, gap drains).",
+  ],
+  playingWell: "You pick a lane early and hold it — the ×1.5 commitment multiplier stays lit and the matching waves feel easy.",
+  idea: "The <strong>value stick + Porter's generic strategies</strong> — advantage is the size of the WTP−Cost wedge, and you widen it with <em>one</em> engine (cost leadership or differentiation), because straddling collapses it.",
+});
 
 /* ----------------------------- tunables ----------------------------- */
 const START_WTP = 120, START_COST = 70;            // gap 50 to open
