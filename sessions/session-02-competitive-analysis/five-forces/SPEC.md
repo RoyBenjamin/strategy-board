@@ -30,4 +30,4 @@ reduce buyer/supplier concentration).
 ## ✅ Status / TODO
 - [x] Playable
 - [ ] Add weighting so the user can mark forces as more/less decisive for their industry
-- [ ] Preset industries (airlines, pharma, software) to load example profiles
+- [x] Preset industries (airlines, pharma, SaaS, grocery) to load example profiles

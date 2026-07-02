@@ -10,6 +10,20 @@
 
 import { $, el } from "../../../assets/js/ui.js";
 import { fitCanvas, GameLoop, Keys, rect, text, beep, setMuted, prefersReducedMotion } from "../../../assets/js/arcade.js";
+import { mountHowTo } from "../../../assets/js/howto.js";
+
+mountHowTo({
+  type: "framework",
+  goal: "Build a coherent portfolio — acquire only what your parent makes better off.",
+  steps: [
+    "Each falling block is a <strong>candidate business</strong>; a gate first asks the <strong>better-off</strong> and <strong>ownership</strong> tests.",
+    "<span class='kbd'>Y</span> acquire the ones that pass · <span class='kbd'>N</span> walk away from the ones that don't (walking away scores a discipline bonus).",
+    "Place with <span class='kbd'>←</span> <span class='kbd'>→</span>, drop with <span class='kbd'>Space</span>/<span class='kbd'>↓</span>.",
+    "A row clears only when it's <strong>full, parent-fit and balanced</strong> (cash cows funding stars) — forced bad fits become junk that stacks.",
+  ],
+  playingWell: "You walk away often. Passing on a bad deal beats bolting on growth — sprawl tops the stack out.",
+  idea: "<strong>Porter's tests + parenting advantage (BCG / Ashridge)</strong> — a business belongs in your portfolio only if you make it better off <em>and</em> you actually need to own it; everything else is di-worse-ification.",
+});
 
 const COLS = 6, ROWS = 10;
 const SECTORS = ["Snacks", "Logistics", "Retail", "SaaS", "Packaging", "Beverages", "Apparel", "Media", "Hazelnuts", "Ammo"];

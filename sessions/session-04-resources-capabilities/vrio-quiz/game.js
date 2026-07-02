@@ -2,6 +2,20 @@
    Pure content on top of the shared quiz engine. */
 
 import { runQuiz } from "../../../assets/js/quiz.js";
+import { mountHowTo } from "../../../assets/js/howto.js";
+
+mountHowTo({
+  type: "quiz",
+  goal: "Classify each resource's competitive implication by walking the VRIO chain.",
+  steps: [
+    "Read the scenario — each one isolates a single link in the chain.",
+    "Walk the gates <strong>in order</strong>: Valuable → Rare → costly to Imitate → Organised.",
+    "The <strong>first gate the resource fails</strong> decides the verdict — pick that answer.",
+    "Read the explanation before moving on; the misses are where the learning is.",
+  ],
+  playingWell: "You can name <em>which gate</em> a resource fails and why — not just guess the right verdict.",
+  idea: "The <strong>Resource-Based View (VRIO)</strong> — advantage comes from inside the firm, and only resources that pass all four gates sustain it; each failed gate maps to a different competitive outcome.",
+});
 
 const questions = [
   {

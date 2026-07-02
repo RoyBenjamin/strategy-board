@@ -283,6 +283,53 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); line-height: 1.08; 
 .row { display: flex; gap: 22px; flex-wrap: wrap; }
 .col { flex: 1; min-width: 260px; }
 
+/* ---------- how-to-play card (mounted by assets/js/howto.js) ----------
+   Compact instructions shown before every game. The accent colour is the
+   game's type spot-colour, passed as --type by the component. */
+.howto { border-left: 4px solid var(--type, var(--ink)); padding: 20px 24px 18px; }
+.howto__head { margin-bottom: 4px; }
+.howto__eyebrow { display: block; color: var(--type, var(--muted)); margin-bottom: 6px; }
+.howto__goal { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.howto__steps {
+  list-style: none; counter-reset: step;
+  margin: 14px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px 22px;
+}
+.howto__steps li {
+  counter-increment: step;
+  position: relative; padding-left: 30px;
+  font-size: 15px; line-height: 1.45; color: var(--ink-soft);
+}
+.howto__steps li::before {
+  content: "0" counter(step);
+  position: absolute; left: 0; top: 2px;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+  color: var(--type, var(--muted)); letter-spacing: 0.04em;
+}
+.howto__steps .kbd { font-size: 11.5px; padding: 0 5px; }
+.howto__foot { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 12px; }
+.howto__note { margin: 0 0 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+.howto__note:last-child { margin-bottom: 0; }
+.howto__note strong { font-family: var(--display); font-size: 13.5px; color: var(--ink); }
+
+/* ---------- debrief reflection block ---------- */
+.reflect { border-top: 1px dashed var(--rule); margin-top: 18px; padding-top: 14px; }
+.reflect h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.reflect ul { margin: 0; padding-left: 20px; }
+.reflect li { color: var(--ink-soft); font-size: 15px; line-height: 1.55; margin: 6px 0; }
+
+/* ---------- preset chips (e.g. Five Forces industries) ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.chip {
+  font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  border: 1px solid var(--rule); border-radius: 2px; background: var(--paper-3);
+  color: var(--ink); padding: 6px 11px; cursor: pointer;
+  transition: border-color .12s ease, background .12s ease;
+}
+.chip:hover { border-color: var(--ink); }
+.chip.sel { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
 /* ---------- sliders ---------- */
 .slider-field { margin: 16px 0; }
 .slider-field label {

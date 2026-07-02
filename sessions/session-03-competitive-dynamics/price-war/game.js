@@ -6,6 +6,20 @@
 
 import { $, el, slider, cssVar } from "../../../assets/js/ui.js";
 import { clamp, LineChart } from "../../../assets/js/sim.js";
+import { mountHowTo } from "../../../assets/js/howto.js";
+
+mountHowTo({
+  type: "simulation",
+  goal: "Out-earn a rival who reacts to every price you set.",
+  steps: [
+    "Pick your <strong>rival's strategy</strong> in the panel below — each one reacts differently.",
+    "Set your price with the slider (£5 cost floor) and <strong>play the round</strong>.",
+    "Watch the chart: cumulative profit for you vs the rival, round by round.",
+    "Play ~10 rounds, then switch rival and try the same pricing — same moves, different outcome.",
+  ],
+  playingWell: "You've worked out the rival's reaction rule and are choosing to cooperate or punish deliberately — not just grabbing share this round.",
+  idea: "<strong>Competitive dynamics / the repeated prisoner's dilemma</strong> — your profit depends on the rival's response, so the real question isn't \"what price?\" but \"what will they do next round if I set it?\"",
+});
 
 const COST = 5;        // marginal cost (£)
 const PMIN = 5, PMAX = 20;

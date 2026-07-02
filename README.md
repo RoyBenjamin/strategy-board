@@ -39,8 +39,11 @@ python3 -m http.server 8000
 | **9** | Digital strategy | 🟡 [Platform Pac-Maze](sessions/session-09-digital-strategy/platform-pac-maze/) | Simulation |
 | **10** | Strategy in uncertain environments | ☄️ [Scenario Storm](sessions/session-10-uncertain-environments/scenario-storm/) | Simulation |
 
-All nine sessions now ship a playable game, each ending with a debrief that ties the play back to its
-framework. The retro arcade games (5, 6, 8, 9, 10) share a small canvas engine,
+All nine sessions ship a playable game wrapped in a **learning sandwich**: a short **How to play**
+card up top (goal · steps · what good play looks like · the strategy idea to watch for), and a
+**debrief** below the game (🎓 what this teaches + 🧭 take-it-to-class reflection questions) that
+ties the play back to the framework and the session's cases.
+The retro arcade games (5, 6, 8, 9, 10) share a small canvas engine,
 [`assets/js/arcade.js`](assets/js/arcade.js) — fixed-timestep game loop, keyboard input, and
 theme-aware draw helpers. 🛠️
 

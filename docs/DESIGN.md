@@ -33,6 +33,11 @@ To keep a new game on-brand, lean on the shared classes (`.panel`, `.score-badge
 - **The hub is data-driven.** `index.html` renders cards from `games.json` — you never hand-edit the
   landing page HTML to add a game.
 - **Shared engines, not copy-paste.** Common logic lives in `assets/js/`; games import what they need.
+- **Every game is sandwiched in a learning wrapper.** A short **"How to play" card** at the top
+  (`mountHowTo()` from `howto.js`: goal · 3–4 steps · what good play looks like · the strategy idea
+  to watch for) and a **debrief panel** at the bottom (`🎓 What this teaches` + `🧭 Take it to class`
+  reflection questions). Priming what to notice before play, and forcing transfer to real cases after
+  it, is what turns an arcade run into a strategy lesson.
 
 ## Folder layout
 ```
@@ -41,6 +46,7 @@ games.json              manifest of sessions + games
 assets/
   css/theme.css         shared styles + utility classes
   js/ui.js              DOM helpers, sliders, bars, formatting
+  js/howto.js           the "How to play" card every game mounts up top
   js/sim.js             clamp/lerp + dependency-free LineChart for simulations
   js/quiz.js            scenario/quiz engine
   js/hub.js             renders the landing page
@@ -79,8 +85,10 @@ docs/                   this file + ADDING-A-GAME.md
 A session with an empty `games: []` array automatically shows a "coming soon" card.
 
 ## The shared engines
-- **`ui.js`** — `$ / $$` selectors, `el()` element builder, `slider()`, `bar()`, `fmt()`,
-  `scoreColor()`. Used by every game.
+- **`ui.js`** — `$ / $$` selectors, `el()` element builder, `slider()` (the returned getter also has
+  `.set(v)` for presets), `bar()`, `fmt()`, `scoreColor()`. Used by every game.
+- **`howto.js`** — `mountHowTo({type, goal, steps, playingWell, idea})`. Inserts the standard
+  instructions card after the `.topbar`; steps accept inline HTML for `.kbd` key hints.
 - **`sim.js`** — `clamp`, `lerp`, and `LineChart` (a small canvas chart, no external lib). Use for
   decision simulations that plot something over rounds/time.
 - **`quiz.js`** — `runQuiz(mount, questions)`. Feed an array of `{prompt, options, answer, explain}`.

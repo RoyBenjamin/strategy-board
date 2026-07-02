@@ -9,6 +9,20 @@
 
 import { $, el } from "../../../assets/js/ui.js";
 import { fitCanvas, GameLoop, Keys, text, beep, setMuted, isMuted, prefersReducedMotion } from "../../../assets/js/arcade.js";
+import { mountHowTo } from "../../../assets/js/howto.js";
+
+mountHowTo({
+  type: "simulation",
+  goal: "Match your strategy style to the environment — then survive the storm.",
+  steps: [
+    "Read the two gauges: how <strong>predictable</strong> and how <strong>malleable</strong> is this field?",
+    "Pick the <strong>strategy style</strong> that fits the quadrant — each one flies completely differently.",
+    "Fly with <span class='kbd'>←</span> <span class='kbd'>→</span> <span class='kbd'>↑</span>, fire with <span class='kbd'>Space</span>; press <span class='kbd'>E</span> to spend <strong>scenario planning</strong> and see incoming shock paths.",
+    "Mid-storm the environment <strong>shifts</strong> — press <span class='kbd'>R</span> to re-diagnose and switch style before the mismatch kills you.",
+  ],
+  playingWell: "You switch styles when the field changes instead of holding your first plan — style-fit stays green while the storm gets worse.",
+  idea: "<strong>The strategy palette (Reeves) + residual uncertainty</strong> — there is no single best strategy; the winning move is diagnosing the environment and matching your style to it, with scenario planning and agility to handle the shifts.",
+});
 
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const TAU = Math.PI * 2;
