@@ -130,4 +130,4 @@ const questions = [
   },
 ];
 
-runQuiz(document.querySelector("#quiz"), questions);
+runQuiz(document.querySelector("#quiz"), questions, { share: { emoji: "🧠", title: "VRIO Scenarios" } });

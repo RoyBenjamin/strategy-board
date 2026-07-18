@@ -17,9 +17,19 @@
      }                            // has one, results show a per-tag breakdown
    ============================================================ */
 
-import { el, $ } from "./ui.js";
+import { el, feedbackBlock, countUp, stamp } from "./ui.js";
+import { mountShare, initChallenge } from "./share.js";
+import { recordResult } from "./progress.js";
+import { gameIdFromPath } from "./results-core.js";
 
-export function runQuiz(mount, questions, { onFinish } = {}) {
+const TIERS = [
+  { min: 80, label: "Boardroom-ready", note: "🏆 Boardroom-ready." },
+  { min: 50, label: "Solid", note: "📈 Solid — review the misses." },
+  { min: 0,  label: "Another pass needed", note: "📚 Worth another pass through the framework." },
+];
+
+export function runQuiz(mount, questions, { onFinish, share } = {}) {
+  if (share) initChallenge();
   let i = 0;
   let score = 0;
   const total = questions.length;
@@ -55,11 +65,11 @@ export function runQuiz(mount, questions, { onFinish } = {}) {
         if (bi === q.answer) b.classList.add("correct");
         else if (bi === idx) b.classList.add("wrong");
       });
-      const fb = el("div", { class: "feedback " + (correct ? "good" : "bad") }, [
-        el("strong", {}, [correct ? "✅ Correct. " : "❌ Not quite. "]),
-        document.createTextNode(q.explain || ""),
-      ]);
-      card.appendChild(fb);
+      card.appendChild(feedbackBlock({
+        tone: correct ? "good" : "bad",
+        verdict: correct ? "✅ Correct." : "❌ Not quite.",
+        why: q.explain || "",
+      }));
       card.appendChild(
         el("div", { class: "center", style: "margin-top:16px" }, [
           el("button", { class: "btn primary", onclick: next }, [
@@ -74,10 +84,7 @@ export function runQuiz(mount, questions, { onFinish } = {}) {
 
   function renderResult() {
     const pct = Math.round((score / total) * 100);
-    const verdict =
-      pct >= 80 ? "🏆 Boardroom-ready." :
-      pct >= 50 ? "📈 Solid — review the misses." :
-                  "📚 Worth another pass through the framework.";
+    const tier = TIERS.find((t) => pct >= t.min);
 
     // per-tag breakdown (only when questions carry tags)
     const tagEntries = Object.entries(tags);
@@ -99,18 +106,24 @@ export function runQuiz(mount, questions, { onFinish } = {}) {
       ]);
     }
 
-    mount.appendChild(
-      el("div", { class: "panel center" }, [
-        el("h2", {}, ["Results"]),
-        el("div", { class: "score-badge", style: "margin:8px auto" }, [
-          el("span", { class: "num" }, [`${score}/${total}`]),
-          el("span", { class: "lbl" }, [`${pct}%`]),
-        ]),
-        el("p", { class: "muted" }, [verdict]),
-        tagBlock,
-        el("button", { class: "btn", onclick: () => { i = 0; score = 0; for (const k in tags) delete tags[k]; render(); } }, ["↺ Try again"]),
-      ])
-    );
+    const scoreNum = el("span", { class: "num" }, ["0/" + total]);
+    const panel = el("div", { class: "panel center" }, [
+      el("h2", {}, ["Results"]),
+      el("div", { class: "score-badge", style: "margin:8px auto" }, [
+        scoreNum,
+        el("span", { class: "lbl" }, [`${pct}%`]),
+      ]),
+      el("p", { class: "muted" }, [tier.note]),
+      tagBlock,
+      el("button", { class: "btn", onclick: () => { i = 0; score = 0; for (const k in tags) delete tags[k]; render(); } }, ["↺ Try again"]),
+    ]);
+    mount.appendChild(stamp(panel));
+    countUp(scoreNum, score, { format: (v) => `${Math.round(v)}/${total}` });
+    if (share) {
+      const result = { score, max: total, label: tier.label, display: `${score}/${total}` };
+      recordResult(gameIdFromPath(location.pathname), result);
+      mountShare(panel, { ...share, ...result });
+    }
     onFinish && onFinish({ score, total, pct, tags });
   }
 
