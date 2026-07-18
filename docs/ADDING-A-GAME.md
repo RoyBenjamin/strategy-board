@@ -58,8 +58,9 @@ recordResult(gameIdFromPath(location.pathname), result);
 mountShare($("#feedback"), { emoji: "🎲", title: "Your Game", ...result });
 ```
 `recordResult` stores the personal best in `localStorage` (the hub reads it back for the `✓ played`
-stamp); `mountShare` renders the "Copy challenge" card. Both are no-ops-safe — leave them out only if
-your game genuinely has no end-of-run score. See `templates/game-template/game.js` for the wiring, or
+stamp) and no-ops silently if storage is unavailable; `mountShare` renders the "Copy challenge" card
+and needs an existing container element on the page (e.g. your game's `#feedback` div or equivalent
+end-screen element). See `templates/game-template/game.js` for the wiring, or
 any shipped game (e.g. `sessions/session-02-competitive-analysis/five-forces/game.js`) for it in use.
 
 ## 4. Register it on the hub

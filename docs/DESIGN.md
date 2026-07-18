@@ -125,13 +125,13 @@ Zero-backend on purpose — no accounts, no server, everything lives in the URL 
   the result label, the score, and an optional max. It's JSON-stringified and base64url-encoded into
   the URL hash as `#c=<token>`; `share.js` builds it, `initChallenge()` decodes and shows a banner
   when the hash matches the current game.
-- **Comparison:** when `m` is present, compare `s/m` on both sides; otherwise compare raw `s`. **Ties
+- **Comparison:** when `m` is present and positive, compare `s/m` on both sides; otherwise compare raw `s`. **Ties
   go to the challenger** — you have to strictly beat their read, not match it (`beats()` in
   `results-core.js`).
 - **Progress:** `recordResult()` upserts `{plays, at, best:{s, m?, l, d?}}` per game under the
   `strategy.progress.v1` `localStorage` key. It silently no-ops when storage is unavailable (private
   mode, `file://`, disabled) — progression is a nicety, never a dependency.
-- **Untrusted-string rule:** challenge payload strings (label, score) arrive from the URL and must
+- **Untrusted-string rule:** challenge payload strings (label) arrive from the URL and must
   never be trusted as markup — render them as **text nodes only**, never via `el(..., {html: ...})` or
   `innerHTML`.
 
