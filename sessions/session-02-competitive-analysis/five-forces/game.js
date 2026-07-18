@@ -8,8 +8,11 @@
      your own read, then get scored per force against an expert profile —
      the thinking is in judging WHICH forces bind, and how hard.            */
 
-import { $, el, slider, bar, scoreColor } from "../../../assets/js/ui.js";
+import { $, el, slider, bar, scoreColor, feedbackBlock, stamp, countUp } from "../../../assets/js/ui.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
+import { mountShare, initChallenge } from "../../../assets/js/share.js";
+import { recordResult } from "../../../assets/js/progress.js";
+import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
 mountHowTo({
   type: "framework",
@@ -23,6 +26,8 @@ mountHowTo({
   playingWell: "In challenge mode you can defend every slider with a line from the vignette — and you know which one or two forces cap the industry's profits.",
   idea: "Porter's <strong>Five Forces</strong> — profitability is structural: the same firm earns more or less depending on the industry it sits in, not just how well it executes.",
 });
+
+initChallenge();
 
 const FORCES = [
   { key: "rivalry",   label: "Competitive rivalry",        emoji: "⚔️",
@@ -242,10 +247,12 @@ function submitCase() {
   });
   caseScore += pts;
 
-  $("#challengeFeedback").innerHTML =
-    `<div class="panel" style="margin:14px 0 0;padding:14px 18px;border-left:4px solid ${pts >= 7 ? "var(--good)" : pts >= 4 ? "var(--framework)" : "var(--bad)"}">` +
-    `<strong>${pts}/10 for this case.</strong>${rows.join("")}` +
-    `<p class="muted" style="margin:10px 0 0"><strong>💡 The point:</strong> ${c.takeaway}</p></div>`;
+  $("#challengeFeedback").innerHTML = "";
+  $("#challengeFeedback").appendChild(feedbackBlock({
+    tone: pts >= 7 ? "good" : pts >= 4 ? "flat" : "bad",
+    verdict: `<strong>${pts}/10 for this case.</strong>`,
+    why: rows.join("") + `<p class="muted" style="margin:10px 0 0"><strong>💡 The point:</strong> ${c.takeaway}</p>`,
+  }));
 
   $("#challengeActs").innerHTML = "";
   const last = caseIdx >= CASES.length - 1;
@@ -261,9 +268,19 @@ function finishChallenge() {
     pct >= 45 ? "📈 <strong>Decent instincts, uneven calibration.</strong> Check your misses: most people over-rate rivalry (it's the visible force) and under-rate suppliers and substitutes (the quiet ones)." :
     "📚 <strong>Sliders before verdicts.</strong> Re-read each vignette asking one question per force: who could take value from incumbents here, and what would stop them?";
   $("#challengeCase").innerHTML = "";
-  $("#challengeFeedback").innerHTML =
-    `<div class="panel center" style="margin:14px 0 0;padding:18px"><h3 style="margin:0 0 8px">🎯 Challenge complete</h3>` +
-    `<p class="muted" style="margin:0 0 8px">Final score <strong>${caseScore}/${max}</strong> (${pct}%).</p><p class="muted" style="margin:0">${v}</p></div>`;
+  const label = pct >= 75 ? "Structural analyst" : pct >= 45 ? "Decent instincts" : "Sliders before verdicts";
+  const scoreEl = el("strong", {}, [`0/${max}`]);
+  const panel = el("div", { class: "panel center", style: "margin:14px 0 0;padding:18px" }, [
+    el("h3", { style: "margin:0 0 8px" }, ["🎯 Challenge complete"]),
+    el("p", { class: "muted", style: "margin:0 0 8px" }, ["Final score ", scoreEl, ` (${pct}%).`]),
+    el("p", { class: "muted", style: "margin:0", html: v }),
+  ]);
+  $("#challengeFeedback").innerHTML = "";
+  $("#challengeFeedback").appendChild(stamp(panel));
+  countUp(scoreEl, caseScore, { format: (n) => `${Math.round(n)}/${max}` });
+  const result = { score: caseScore, max, label, display: `${caseScore}/${max}` };
+  recordResult(gameIdFromPath(location.pathname), result);
+  mountShare($("#challengeFeedback"), { emoji: "🎯", title: "Five Forces — Analyst challenge", ...result });
   $("#challengeActs").innerHTML = "";
   $("#challengeActs").appendChild(el("button", { class: "btn primary", onclick: () => setMode("challenge") }, ["↻ Replay challenge"]));
   $("#challengeActs").appendChild(el("button", { class: "btn ghost", style: "margin-left:8px", onclick: () => setMode("sandbox") }, ["Back to sandbox"]));
