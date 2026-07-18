@@ -1,6 +1,9 @@
 /* ============================================================
-   howto.js — the shared "How to play" card every game mounts
+   howto.js — the shared mission strip every game mounts
    at the top of its page.
+
+   Mission strip: the goal stays visible; steps, playing-well and
+   the strategy idea sit in a collapsed "How to play" section.
 
    Short, scannable instructions before play, plus the strategy
    idea the game exists to teach ("advance organizer"): telling
@@ -29,24 +32,19 @@ export function mountHowTo({ type = "", goal = "", steps = [], playingWell = "",
     type === "quiz" ? "--quiz" :
     "--simulation";
 
-  const card = el("section", { class: "panel howto", style: `--type: var(${typeVar})` }, [
-    el("div", { class: "howto__head" }, [
-      el("span", { class: "eyebrow howto__eyebrow" }, ["🕹️ How to play"]),
-      el("h2", { class: "howto__goal" }, [goal]),
+  const card = el("section", { class: "mission", style: `--type: var(${typeVar})` }, [
+    el("p", { class: "mission__goal" }, [
+      el("span", { class: "mission__label" }, ["🎯 Mission"]),
+      el("span", { html: goal }),
     ]),
-    el("ol", { class: "howto__steps" }, steps.map((s) => el("li", { html: s }))),
-    el("div", { class: "howto__foot" }, [
+    el("details", { class: "mission__how" }, [
+      el("summary", {}, ["🕹️ How to play"]),
+      el("ol", { class: "mission__steps" }, steps.map((s) => el("li", { html: s }))),
       playingWell
-        ? el("p", { class: "howto__note" }, [
-            el("strong", {}, ["🏆 Playing well: "]),
-            el("span", { html: playingWell }),
-          ])
+        ? el("p", { class: "mission__note" }, [el("strong", {}, ["🏆 Playing well: "]), el("span", { html: playingWell })])
         : null,
       idea
-        ? el("p", { class: "howto__note" }, [
-            el("strong", {}, ["📚 The strategy idea: "]),
-            el("span", { html: idea }),
-          ])
+        ? el("p", { class: "mission__note" }, [el("strong", {}, ["📚 The strategy idea: "]), el("span", { html: idea })])
         : null,
     ]),
   ]);
