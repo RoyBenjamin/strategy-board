@@ -170,7 +170,7 @@ function runQuarter() {
   chart.push([s.D, s.rivD]);
   fmtStats();
 
-  const tone = pq >= 0 && share >= 0.5 ? "good" : share < 0.35 ? "bad" : "flat";
+  const tone = pq >= 0 && finalShare >= 0.5 ? "good" : finalShare < 0.35 ? "bad" : "flat";
   $("#feedback").innerHTML = "";
   $("#feedback").appendChild(feedbackBlock({
     tone,
