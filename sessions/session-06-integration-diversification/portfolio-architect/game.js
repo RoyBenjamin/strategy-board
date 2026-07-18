@@ -9,8 +9,11 @@
    correct diagnosis over lucky verdicts. Acquired and partnered businesses land
    on a mini BCG grid so the final review can talk portfolio balance.            */
 
-import { $, el } from "../../../assets/js/ui.js";
+import { $, el, feedbackBlock, stamp } from "../../../assets/js/ui.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
+import { mountShare, initChallenge } from "../../../assets/js/share.js";
+import { recordResult } from "../../../assets/js/progress.js";
+import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
 mountHowTo({
   type: "framework",
@@ -24,6 +27,7 @@ mountHowTo({
   playingWell: "Your action always follows from your test answers — you walk from growth stories that fail the tests, and you don't pay acquisition prices for value a contract would capture.",
   idea: "The <strong>better-off + ownership tests</strong> — diversification and vertical integration create value only when the parent adds something real AND ownership (not a contract) is needed to capture it.",
 });
+initChallenge();
 
 /* ---------- deals ---------- */
 /* betterOff: expert answer to test 1. ownership: 'own' | 'partner' | 'market'.
@@ -220,10 +224,11 @@ function decide(action) {
   const consistent = action === (!t1 ? "walk" : t2 === "own" ? "acquire" : t2 === "partner" ? "partner" : "walk");
   const cls = pts >= 3 ? "good" : pts >= 2 ? "flat" : "bad";
   $("#feedback").innerHTML = "";
-  $("#feedback").appendChild(el("div", { class: "feedback " + cls, html:
-    `<strong>${pts}/4 points</strong> — ${marks.join(" · ")}.` +
-    (!consistent ? `<br>⚠️ Note: your decision didn't follow from your own test answers — the tests exist precisely to make the decision for you.` : "") +
-    `<br><br><strong>The expert read:</strong> ${d.explain}`,
+  $("#feedback").appendChild(feedbackBlock({
+    tone: cls,
+    verdict: `<strong>${pts}/4 points</strong> — ${marks.join(" · ")}.` +
+      (!consistent ? `<br>⚠️ Your decision didn't follow from your own test answers — the tests exist precisely to make the decision for you.` : ""),
+    why: `<strong>The expert read:</strong> ${d.explain}`,
   }));
   $("#scoreline").textContent = `Score ${score} / ${(idx + 1) * 4}`;
 
@@ -291,6 +296,12 @@ function finish() {
   $("#feedback").appendChild(el("div", { class: "feedback " + (pct >= 80 ? "good" : pct >= 45 ? "flat" : "bad"), html: verdict +
     `<br><br>💡 The balance to notice on the grid: cash cows (hazelnuts, biscuits) fund the coffee star, ` +
     `alliances hold the risky options open — and nothing sits in the grid without a parenting reason.` }));
+  const label = pct >= 80 && junk === 0 ? "Disciplined portfolio architect"
+    : junk >= 2 || pct < 45 ? "Conglomerate discount incoming" : "Mixed record";
+  stamp($("#feedback").lastChild);
+  const result = { score, max: MAXPTS, label, display: `${score}/${MAXPTS}` };
+  recordResult(gameIdFromPath(location.pathname), result);
+  mountShare($("#feedback"), { emoji: "🏗️", title: "Portfolio Architect", ...result });
   $("#acts").innerHTML = "";
   $("#acts").appendChild(el("button", { class: "btn primary", onclick: () => location.reload() }, ["↻ Play again"]));
   $("#progress").textContent = "Game over · 8 deals reviewed";
