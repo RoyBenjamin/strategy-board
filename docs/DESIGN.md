@@ -33,11 +33,13 @@ To keep a new game on-brand, lean on the shared classes (`.panel`, `.score-badge
 - **The hub is data-driven.** `index.html` renders cards from `games.json` — you never hand-edit the
   landing page HTML to add a game.
 - **Shared engines, not copy-paste.** Common logic lives in `assets/js/`; games import what they need.
-- **Every game is sandwiched in a learning wrapper.** A short **"How to play" card** at the top
-  (`mountHowTo()` from `howto.js`: goal · 3–4 steps · what good play looks like · the strategy idea
-  to watch for) and a **debrief panel** at the bottom (`🎓 What this teaches` + `🧭 Take it to class`
-  reflection questions). Priming what to notice before play, and forcing transfer to real cases after
-  it, is what turns a game run into a strategy lesson.
+- **Every game is sandwiched in a learning wrapper.** A **mission strip** at the top (`mountHowTo()`
+  from `howto.js`): the one-line goal is always visible, with the 3–4 steps, what good play looks
+  like, and the strategy idea to watch for collapsed inside a `<details>` "How to play" — content
+  demoted, not deleted, so returning players aren't re-reading a wall of text. A **debrief panel** at
+  the bottom (`🎓 What this teaches` + `🧭 Take it to class` reflection questions) closes the loop.
+  Priming what to notice before play, and forcing transfer to real cases after it, is what turns a
+  game run into a strategy lesson.
 - **Thinking-first, turn-based play.** Games test judgement, not reflexes: the player reads evidence
   or a situation, makes a strategic call, and gets scored, explained feedback grounded in the
   session's cases. No real-time/twitch mechanics — an earlier arcade generation (Space Invaders /
@@ -50,10 +52,13 @@ index.html              hub page (renders games.json)
 games.json              manifest of sessions + games
 assets/
   css/theme.css         shared styles + utility classes
-  js/ui.js              DOM helpers, sliders, bars, formatting
-  js/howto.js           the "How to play" card every game mounts up top
+  js/ui.js              DOM helpers, sliders, bars, formatting, feedback + animation
+  js/howto.js           the mission strip every game mounts up top
   js/sim.js             clamp/lerp + dependency-free LineChart for simulations
   js/quiz.js            scenario/quiz engine
+  js/results-core.js    pure logic for challenge links + progress (unit-tested)
+  js/share.js           zero-backend result sharing + challenge banners
+  js/progress.js        localStorage play history + personal bests
   js/hub.js             renders the landing page
 templates/
   SPEC-template.md      blank spec to copy
@@ -91,14 +96,44 @@ A session with an empty `games: []` array automatically shows a "coming soon" ca
 
 ## The shared engines
 - **`ui.js`** — `$ / $$` selectors, `el()` element builder, `slider()` (the returned getter also has
-  `.set(v)` for presets), `bar()`, `fmt()`, `scoreColor()`. Used by every game.
-- **`howto.js`** — `mountHowTo({type, goal, steps, playingWell, idea})`. Inserts the standard
-  instructions card after the `.topbar`; steps accept inline HTML for `.kbd` key hints.
+  `.set(v)` for presets), `bar()`, `fmt()`, `scoreColor()`. Used by every game. Also carries the
+  compressed-feedback trio: `feedbackBlock({tone, verdict, why})` (one bold verdict line + a collapsed
+  "Why?" details), `countUp(node, value, {format})` (animates a number up to its final value), and
+  `stamp(node)` (a rubber-stamp settle for verdict panels). All animation respects
+  `prefers-reduced-motion` — instant instead of animated.
+- **`howto.js`** — `mountHowTo({type, goal, steps, playingWell, idea})`. Mounts the mission strip
+  after the `.topbar`: the goal renders always-visible, the rest collapses inside a `<details>` "How
+  to play"; steps accept inline HTML for `.kbd` key hints.
 - **`sim.js`** — `clamp`, `lerp`, and `LineChart` (a small canvas chart, no external lib). Use for
   decision simulations that plot something over rounds/time.
 - **`quiz.js`** — `runQuiz(mount, questions)`. Feed an array of `{prompt, options, answer, explain}`
   (plus an optional `tag` per question — when present, the results screen adds a per-tag breakdown
   and names the weakest topic). Handles rendering, scoring, feedback and a results screen.
+- **`results-core.js`** — pure logic, no DOM/storage/network: `gameIdFromPath(pathname)`,
+  `encodeChallenge`/`decodeChallenge` (versioned `{v:1, g, l, s, m?}` payload, base64url), `beats(a, b)`
+  and `bestOf(a, b)` (ties go to the challenger / the earlier achievement). Unit-tested.
+- **`share.js`** — `initChallenge()` shows a dismissible banner when the URL hash carries a challenge
+  for the current game; `mountShare(mount, {emoji, title, label, score, max?, display?})` renders the
+  end-of-run share card with a "Copy challenge" button.
+- **`progress.js`** — `recordResult(gameId, {score, max?, label, display?})` upserts a play count and
+  personal best into `localStorage`; `getProgress()` reads it back for the hub.
+
+## Results, sharing & progression
+Zero-backend on purpose — no accounts, no server, everything lives in the URL or `localStorage`.
+
+- **Challenge payload:** `{v:1, g, l, s, m?}` — schema version, game id (the game's folder name),
+  the result label, the score, and an optional max. It's JSON-stringified and base64url-encoded into
+  the URL hash as `#c=<token>`; `share.js` builds it, `initChallenge()` decodes and shows a banner
+  when the hash matches the current game.
+- **Comparison:** when `m` is present, compare `s/m` on both sides; otherwise compare raw `s`. **Ties
+  go to the challenger** — you have to strictly beat their read, not match it (`beats()` in
+  `results-core.js`).
+- **Progress:** `recordResult()` upserts `{plays, at, best:{s, m?, l, d?}}` per game under the
+  `strategy.progress.v1` `localStorage` key. It silently no-ops when storage is unavailable (private
+  mode, `file://`, disabled) — progression is a nicety, never a dependency.
+- **Untrusted-string rule:** challenge payload strings (label, score) arrive from the URL and must
+  never be trusted as markup — render them as **text nodes only**, never via `el(..., {html: ...})` or
+  `innerHTML`.
 
 ## Path depth gotcha
 Games sit three levels deep (`sessions/<session>/<game>/`), so they reference shared assets with
@@ -112,3 +147,13 @@ python3 -m http.server 8000
 ```
 Individual games (sliders/quiz) also work via `file://`; only the **hub** needs the server because it
 fetches `games.json`.
+
+## Testing
+The pure logic — `results-core.js`, and `progress.js` with a fake `localStorage` injected in — is
+unit-tested with Node's built-in test runner. No npm, no package.json. From the repo root
+(Node ≥22.7):
+```bash
+node --test
+```
+That auto-discovers everything under `tests/`. Everything DOM-shaped — rendering, real `localStorage`,
+clipboard, animation — is UI and gets verified by hand in the browser, not covered by tests.

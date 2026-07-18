@@ -18,7 +18,7 @@ framework, mechanics and scoring **before** coding — it keeps the game focused
 ## 3. Build the game
 Edit `index.html` (title, intro, crumbs) and `game.js`. Import only the helpers you need:
 ```js
-import { $, el, slider, bar, scoreColor } from "../../../assets/js/ui.js";
+import { $, el, slider, bar, scoreColor, feedbackBlock } from "../../../assets/js/ui.js";
 import { clamp, LineChart } from "../../../assets/js/sim.js"; // simulations
 import { runQuiz } from "../../../assets/js/quiz.js";          // quizzes
 ```
@@ -26,17 +26,41 @@ import { runQuiz } from "../../../assets/js/quiz.js";          // quizzes
   `sessions/session-04-resources-capabilities/vrio-quiz/game.js`.
 - **Simulation?** Use `LineChart` to plot outcomes over rounds — see the Price War game.
 - **Framework?** Wire `slider()` inputs to a live score/`bar()` — see the Five Forces game.
+- **Move/answer feedback?** Use `feedbackBlock({tone, verdict, why})` instead of hand-rolled markup —
+  one bold verdict line with the reasoning collapsed behind a "Why?" details.
 
 Keep the asset paths as `../../../` (games are three folders deep).
 
 ### The learning wrapper (required)
 Every game sandwiches the play between two things (the template has both stubbed):
-1. **A "How to play" card** at the top — call `mountHowTo({...})` from `game.js` with the goal,
-   3–4 short steps, what good play looks like, and the strategy idea to watch for. Short and
-   scannable; the card tells the player what to notice *before* they play.
+1. **A mission strip** at the top — call `mountHowTo({...})` from `game.js` with the goal, 3–4 short
+   steps, what good play looks like, and the strategy idea to watch for. The goal renders always
+   visible; the rest collapses into a "How to play" `<details>` so it primes without becoming a wall
+   of text on replay.
 2. **A debrief panel** at the bottom of `index.html` — `🎓 What this teaches` (tie the mechanic back
    to the framework and the session's cases) plus a `🧭 Take it to class` list of 2–3 reflection
    questions that transfer the idea to real companies.
+
+### Wire up sharing & progress (required)
+Right after `mountHowTo(...)`, call `initChallenge()` — it shows a dismissible banner when the page
+was opened via a classmate's challenge link, and no-ops otherwise:
+```js
+import { mountShare, initChallenge } from "../../../assets/js/share.js";
+import { recordResult } from "../../../assets/js/progress.js";
+import { gameIdFromPath } from "../../../assets/js/results-core.js";
+
+initChallenge();
+```
+Then at your end screen, record the run and offer a challenge link:
+```js
+const result = { score, max: MAX, label: "Verdict label", display: `${score}/${MAX}` };
+recordResult(gameIdFromPath(location.pathname), result);
+mountShare($("#feedback"), { emoji: "🎲", title: "Your Game", ...result });
+```
+`recordResult` stores the personal best in `localStorage` (the hub reads it back for the `✓ played`
+stamp); `mountShare` renders the "Copy challenge" card. Both are no-ops-safe — leave them out only if
+your game genuinely has no end-of-run score. See `templates/game-template/game.js` for the wiring, or
+any shipped game (e.g. `sessions/session-02-competitive-analysis/five-forces/game.js`) for it in use.
 
 ## 4. Register it on the hub
 Add an entry to the matching session's `games` array in `games.json`:

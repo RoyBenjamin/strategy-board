@@ -39,10 +39,11 @@ python3 -m http.server 8000
 | **9** | Digital strategy | 📱 [Platform Wars](sessions/session-09-digital-strategy/platform-wars/) | Simulation |
 | **10** | Strategy in uncertain environments | 🧭 [Strategy Compass](sessions/session-10-uncertain-environments/strategy-compass/) | Framework |
 
-All nine sessions ship a playable game wrapped in a **learning sandwich**: a short **How to play**
-card up top (goal · steps · what good play looks like · the strategy idea to watch for), and a
-**debrief** below the game (🎓 what this teaches + 🧭 take-it-to-class reflection questions) that
-ties the play back to the framework and the session's cases.
+All nine sessions ship a playable game wrapped in a **learning sandwich**: a **mission strip** up top
+(the goal, always visible — steps, what good play looks like, and the strategy idea to watch for are
+one tap away in a collapsed "How to play"), and a **debrief** below the game (🎓 what this teaches +
+🧭 take-it-to-class reflection questions) that ties the play back to the framework and the session's
+cases.
 Every game is **turn-based and thinking-first** — you read evidence, make a strategic call, and get
 scored, explained feedback grounded in the session's cases (Sky Airline vs JetSMART, Ferrero's
 hazelnuts, Zara, Just Eat / Takeaway.com…). No reflexes required. 🧠
@@ -54,6 +55,19 @@ hazelnuts, Zara, Just Eat / Takeaway.com…). No reflexes required. 🧠
 - 🎯 **Interactive frameworks** — play with a model (sliders/diagrams) and watch the conclusion change.
 - ⚔️ **Decision simulations** — make choices over rounds and see outcomes unfold against an opponent.
 - 🧠 **Quizzes / scenarios** — test concepts with scored answers and explanatory feedback.
+
+---
+
+## 🏁 Challenge a classmate
+
+Finish any game and hit **📋 Copy challenge** — it copies a line with your score and a link. Open that
+link and you'll see a banner naming the read to beat; finish the game yourself and it tells you if you
+did. No accounts, no server: the whole challenge — game, label, score — is packed into the URL's hash.
+Paste it in the group chat. 🎲
+
+The hub also remembers what you've played, quietly, in your own browser: cards you've completed pick
+up a **`✓ played ×N · best …`** stamp, and the header tallies how many of the nine are playable and
+how many you've tried. It's all local — nothing leaves your machine.
 
 ---
 
@@ -112,10 +126,13 @@ matrix** that argues why playing beats reading.
 - Vanilla **HTML + CSS + ES modules**. No build step, no framework.
 - One CDN call: web fonts via Google Fonts (`@import` in `theme.css`); everything falls back to
   system fonts offline.
-- "Engine" code lives in `assets/js/`: `ui.js` (DOM/sliders), `sim.js` (maths + a theme-aware canvas
-  `LineChart`), `quiz.js` (scenario engine). Game colours derive from CSS variables, so retheming is
-  a one-file change.
+- "Engine" code lives in `assets/js/`: `ui.js` (DOM/sliders/feedback), `sim.js` (maths + a theme-aware
+  canvas `LineChart`), `quiz.js` (scenario engine), `results-core.js` / `share.js` / `progress.js`
+  (challenge links + local progress). Game colours derive from CSS variables, so retheming is a
+  one-file change.
 - Responsive to mobile, visible keyboard focus, `prefers-reduced-motion` respected.
+- The pure logic (`results-core.js`, `progress.js`) is unit-tested with Node's built-in runner — no
+  npm, no package.json. From the repo root (Node ≥22.7): `node --test`.
 
 ---
 
