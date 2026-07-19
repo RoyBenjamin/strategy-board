@@ -13,6 +13,7 @@ import { clamp, LineChart } from "../../../assets/js/sim.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
 import { recordResult } from "../../../assets/js/progress.js";
 import { initChallenge, mountShare } from "../../../assets/js/share.js";
+import { mountByline } from "../../../assets/js/byline.js";
 import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
 mountHowTo({
@@ -29,6 +30,7 @@ mountHowTo({
 });
 
 initChallenge();
+mountByline();
 
 const SYNERGIES = [
   "Cost synergies", "Revenue synergies", "Scale economies",

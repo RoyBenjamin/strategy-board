@@ -12,6 +12,7 @@
 import { $, el, feedbackBlock, stamp } from "../../../assets/js/ui.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
 import { mountShare, initChallenge } from "../../../assets/js/share.js";
+import { mountByline } from "../../../assets/js/byline.js";
 import { recordResult } from "../../../assets/js/progress.js";
 import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
@@ -28,6 +29,7 @@ mountHowTo({
   idea: "The <strong>better-off + ownership tests</strong> — diversification and vertical integration create value only when the parent adds something real AND ownership (not a contract) is needed to capture it.",
 });
 initChallenge();
+mountByline();
 
 /* ---------- deals ---------- */
 /* betterOff: expert answer to test 1. ownership: 'own' | 'partner' | 'market'.

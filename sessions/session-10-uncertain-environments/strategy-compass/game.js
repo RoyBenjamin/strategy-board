@@ -12,6 +12,7 @@
 import { $, el, feedbackBlock, stamp } from "../../../assets/js/ui.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
 import { mountShare, initChallenge } from "../../../assets/js/share.js";
+import { mountByline } from "../../../assets/js/byline.js";
 import { recordResult } from "../../../assets/js/progress.js";
 import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
@@ -28,6 +29,7 @@ mountHowTo({
   idea: "<strong>Match the strategy style to the environment</strong> — there is no universally right way to do strategy; planning in chaos and improvising in stability are both expensive mistakes.",
 });
 initChallenge();
+mountByline();
 
 /* ---------- options ---------- */
 
