@@ -8,6 +8,7 @@
 import { el } from "./ui.js";
 import { getProgress } from "./progress.js";
 import { gameIdFromPath } from "./results-core.js";
+import { AUTHOR } from "./byline.js";
 
 const TYPE_LABEL = { simulation: "Simulation", framework: "Framework", quiz: "Quiz" };
 
@@ -51,6 +52,17 @@ async function main() {
 
   const meta = document.querySelector(".hero__meta");
   if (meta) meta.textContent = `${playable} games playable` + (played ? ` · ${played} played` : "");
+
+  const foot = document.querySelector(".site-footer");
+  if (foot) {
+    const authorBits = [`Made by ${AUTHOR.name}`];
+    const span = el("span", { class: "site-footer__author" }, authorBits);
+    AUTHOR.links.forEach((l) => {
+      span.appendChild(document.createTextNode(" · "));
+      span.appendChild(el("a", { href: l.href, target: "_blank", rel: "noopener" }, [`${l.label} ↗`]));
+    });
+    foot.appendChild(span);
+  }
 }
 
 /** Session coordinate + topic, shown as an eyebrow on each card. */

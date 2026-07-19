@@ -12,6 +12,7 @@
 import { $, el, feedbackBlock, stamp } from "../../../assets/js/ui.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
 import { mountShare, initChallenge } from "../../../assets/js/share.js";
+import { mountByline } from "../../../assets/js/byline.js";
 import { recordResult } from "../../../assets/js/progress.js";
 import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
@@ -28,6 +29,7 @@ mountHowTo({
   idea: "The <strong>integration–responsiveness framework + entry modes</strong> — there is no best way to go global; posture, vehicle and timing must each match the market's pressures, and mismatches (not markets) are what kill expansions.",
 });
 initChallenge();
+mountByline();
 
 /* ---------- decision options ---------- */
 

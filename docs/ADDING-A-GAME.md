@@ -76,6 +76,8 @@ Add an entry to the matching session's `games` array in `games.json`:
 }
 ```
 
+The author byline is standard page chrome — the template already calls `mountByline()` from `assets/js/byline.js`, keep it. Uncomment and fill in the OpenGraph block in your `index.html` (title/description/URL for your game) so shared links unfurl properly.
+
 ## 5. Check it
 ```bash
 python3 -m http.server 8000   # from the repo root

@@ -11,6 +11,7 @@
 import { $, el, slider, bar, scoreColor, feedbackBlock, stamp, countUp } from "../../../assets/js/ui.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
 import { mountShare, initChallenge } from "../../../assets/js/share.js";
+import { mountByline } from "../../../assets/js/byline.js";
 import { recordResult } from "../../../assets/js/progress.js";
 import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
@@ -28,6 +29,7 @@ mountHowTo({
 });
 
 initChallenge();
+mountByline();
 
 const FORCES = [
   { key: "rivalry",   label: "Competitive rivalry",        emoji: "⚔️",

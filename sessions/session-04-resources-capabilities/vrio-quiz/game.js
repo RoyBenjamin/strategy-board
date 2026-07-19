@@ -3,6 +3,7 @@
 
 import { runQuiz } from "../../../assets/js/quiz.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
+import { mountByline } from "../../../assets/js/byline.js";
 
 mountHowTo({
   type: "quiz",
@@ -16,6 +17,8 @@ mountHowTo({
   playingWell: "You can name <em>which gate</em> a resource fails and why — not just guess the right verdict.",
   idea: "The <strong>Resource-Based View (VRIO)</strong> — advantage comes from inside the firm, and only resources that pass all four gates sustain it; each failed gate maps to a different competitive outcome.",
 });
+
+mountByline();
 
 const questions = [
   {

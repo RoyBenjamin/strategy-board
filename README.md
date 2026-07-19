@@ -102,6 +102,8 @@ cp -r templates/game-template sessions/session-05-cost-and-differentiation/posit
 
 ## 🌐 Hosting
 
+**Live at [play-strategy.roybenjamin.com](https://play-strategy.roybenjamin.com).**
+
 It's a zero-build static site, so any static host works. This playground deploys on **Vercel** — point
 a project at the repo with **no build command** and the **output/root directory set to the repo root**,
 and every push to `main` ships automatically. (GitHub Pages or Netlify work the same way — just serve
@@ -133,6 +135,14 @@ matrix** that argues why playing beats reading.
 - Responsive to mobile, visible keyboard focus, `prefers-reduced-motion` respected.
 - The pure logic (`results-core.js`, `progress.js`) is unit-tested with Node's built-in runner — no
   npm, no package.json. From the repo root (Node ≥22.7): `node --test`.
+
+---
+
+## 👤 About the author
+
+Built by **Roy Benjamin** — GMBA student at Imperial College Business School, learning strategy by
+building it. Say hi on [LinkedIn](https://www.linkedin.com/in/roy-b/) — and yes, this repo is the
+portfolio piece: developed in the open, zero-build, reviewed and tested.
 
 ---
 
