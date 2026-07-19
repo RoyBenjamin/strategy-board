@@ -141,8 +141,7 @@ matrix** that argues why playing beats reading.
 ## 👤 About the author
 
 Built by **Roy Benjamin** — GMBA student at Imperial College Business School, learning strategy by
-building it. Say hi on [LinkedIn](https://www.linkedin.com/in/roy-b/) — and yes, this repo is the
-portfolio piece: developed in the open, zero-build, reviewed and tested.
+building it. Say hi on [LinkedIn](https://www.linkedin.com/in/roy-b/) .
 
 ---
 
