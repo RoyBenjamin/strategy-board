@@ -14,9 +14,12 @@
    - Tipping: past ~62% share the market tips winner-take-most; far below, the
      endgame is consolidation (the Just Eat / Takeaway.com story).                 */
 
-import { $, el, slider, cssVar } from "../../../assets/js/ui.js";
+import { $, el, slider, cssVar, feedbackBlock, stamp } from "../../../assets/js/ui.js";
 import { clamp, LineChart } from "../../../assets/js/sim.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
+import { recordResult } from "../../../assets/js/progress.js";
+import { initChallenge, mountShare } from "../../../assets/js/share.js";
+import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
 mountHowTo({
   type: "simulation",
@@ -30,6 +33,8 @@ mountHowTo({
   playingWell: "You fund whichever side is the binding constraint, keep the take rate low while the flywheel spins up, and only turn the capture dial once the network is defensible.",
   idea: "<strong>Network effects &amp; value capture</strong> — platform value lives in the network's density, growth compounds (increasing returns, winner-take-most), and capturing value too early taxes the very loop that creates it.",
 });
+
+initChallenge();
 
 /* ---------- state ---------- */
 
@@ -156,8 +161,8 @@ function runQuarter() {
   s.profit += pq;
 
   /* -- tipping check -- */
-  const share = s.D / (s.D + s.rivD);
-  if (!s.tipped && s.q >= 4 && share >= 0.60) {
+  const finalShare = s.D / (s.D + s.rivD);
+  if (!s.tipped && s.q >= 4 && finalShare >= 0.60) {
     s.tipped = true;
     notes.push("🏆 <strong>The market is tipping.</strong> Past this share, network effects work for you and against Foodio: every new diner now recruits the next one. Increasing returns, made visible.");
   }
@@ -165,54 +170,64 @@ function runQuarter() {
   chart.push([s.D, s.rivD]);
   fmtStats();
 
-  const tone = pq >= 0 && share >= 0.5 ? "good" : share < 0.35 ? "bad" : "flat";
+  const tone = pq >= 0 && finalShare >= 0.5 ? "good" : finalShare < 0.35 ? "bad" : "flat";
   $("#feedback").innerHTML = "";
-  $("#feedback").appendChild(el("div", { class: "feedback " + tone, html:
-    `<strong>Q${s.q + 1} report.</strong> Diners ${growD >= lostD ? "grew" : "shrank"} to <strong>${s.D.toFixed(0)}k</strong> ` +
-    `(+${growD.toFixed(1)}k new, −${lostD.toFixed(1)}k churned) · restaurants <strong>${Math.round(s.R)}</strong> · ` +
-    `GMV £${gmv.toFixed(1)}m × ${take}% take = revenue £${revenue.toFixed(1)}m − costs £${costs.toFixed(1)}m ⇒ ` +
-    `<strong>${pq >= 0 ? "+" : ""}£${pq.toFixed(1)}m</strong> this quarter.` +
-    (notes.length ? "<br><br>" + notes.join("<br>") : ""),
+  $("#feedback").appendChild(feedbackBlock({
+    tone,
+    verdict:
+      `<strong>Q${s.q + 1}:</strong> diners <strong>${s.D.toFixed(0)}k</strong> ` +
+      `(+${growD.toFixed(1)}k / −${lostD.toFixed(1)}k) · restaurants <strong>${Math.round(s.R)}</strong> · ` +
+      `<strong>${pq >= 0 ? "+" : ""}£${pq.toFixed(1)}m</strong> this quarter.`,
+    why:
+      `GMV £${gmv.toFixed(1)}m × ${take}% take = revenue £${revenue.toFixed(1)}m − costs £${costs.toFixed(1)}m.` +
+      (notes.length ? "<br>" + notes.join("<br>") : ""),
   }));
 
   s.q++;
-  if (s.q >= QUARTERS) return finish(share);
+  if (s.q >= QUARTERS) return finish(finalShare);
   showEvent();
   syncBudget();
 }
 
 /* ---------- endgame ---------- */
 
-function finish(share) {
+function finish(finalShare) {
   $("#playBtn").disabled = true;
   $("#eventBox").innerHTML = "<strong>Final verdict</strong>";
   $("#progress").textContent = "Game over · 8 quarters played";
 
   let title, body, cls;
-  if (share >= 0.60 && state.profit >= 0) {
+  if (finalShare >= 0.60 && state.profit >= 0) {
     title = "👑 Platform king.";
-    body = `You tipped the market (share ${Math.round(share * 100)}%) AND finished £${state.profit.toFixed(1)}m up — you subsidised while the flywheel needed it and turned the capture dial once the network could bear it. That sequencing is the whole art of platform strategy.`;
+    body = `You tipped the market (share ${Math.round(finalShare * 100)}%) AND finished £${state.profit.toFixed(1)}m up — you subsidised while the flywheel needed it and turned the capture dial once the network could bear it. That sequencing is the whole art of platform strategy.`;
     cls = "good";
-  } else if (share >= 0.60) {
+  } else if (finalShare >= 0.60) {
     title = "👑 Winner-take-most — bill to follow.";
-    body = `Share ${Math.round(share * 100)}%: the market is yours, at a cumulative cost of £${Math.abs(state.profit).toFixed(1)}m. Now comes the real test — monetising a tipped market without inviting regulation, revolt, or the next disruptor. Ask Just Eat's later shareholders how delicate that is.`;
+    body = `Share ${Math.round(finalShare * 100)}%: the market is yours, at a cumulative cost of £${Math.abs(state.profit).toFixed(1)}m. Now comes the real test — monetising a tipped market without inviting regulation, revolt, or the next disruptor. Ask Just Eat's later shareholders how delicate that is.`;
     cls = "good";
-  } else if (share < 0.40) {
+  } else if (finalShare < 0.40) {
     title = "💀 Squeezed out.";
-    body = `Foodio out-networked you (your share: ${Math.round(share * 100)}%). In an increasing-returns market, second place isn't half the prize — it's a countdown. The usual cause: starving one side of the network or taxing it before it was locked in.`;
+    body = `Foodio out-networked you (your share: ${Math.round(finalShare * 100)}%). In an increasing-returns market, second place isn't half the prize — it's a countdown. The usual cause: starving one side of the network or taxing it before it was locked in.`;
     cls = "bad";
   } else if (state.profit > 3) {
     title = "🤝 Profitable — and about to get a phone call.";
-    body = `You built a sound business (£${state.profit.toFixed(1)}m, share ${Math.round(share * 100)}%) but nobody tipped the market. In platform economics this ends one way: consolidation. Just Eat and Takeaway.com reached the same conclusion in 2020 — better to merge than to keep funding a war nobody wins. Your profitability is your negotiating leverage.`;
+    body = `You built a sound business (£${state.profit.toFixed(1)}m, share ${Math.round(finalShare * 100)}%) but nobody tipped the market. In platform economics this ends one way: consolidation. Just Eat and Takeaway.com reached the same conclusion in 2020 — better to merge than to keep funding a war nobody wins. Your profitability is your negotiating leverage.`;
     cls = "flat";
   } else {
     title = "📉 Created value, captured none.";
-    body = `Share ${Math.round(share * 100)}%, cumulative profit £${state.profit.toFixed(1)}m. Diners and restaurants got a great deal; your investors funded it. Value creation without value capture is a charity with a pitch deck — next run, find the moment the network could bear a higher take.`;
+    body = `Share ${Math.round(finalShare * 100)}%, cumulative profit £${state.profit.toFixed(1)}m. Diners and restaurants got a great deal; your investors funded it. Value creation without value capture is a charity with a pitch deck — next run, find the moment the network could bear a higher take.`;
     cls = "bad";
   }
 
   $("#feedback").innerHTML = "";
   $("#feedback").appendChild(el("div", { class: "feedback " + cls, html: `<strong>${title}</strong> ${body}` }));
+  const label = finalShare >= 0.60 && state.profit >= 0 ? "Platform king"
+    : finalShare >= 0.60 ? "Winner-take-most" : finalShare < 0.40 ? "Squeezed out"
+    : state.profit > 3 ? "Profitable consolidator" : "Created value, captured none";
+  stamp($("#feedback").lastChild);
+  const result = { score: Math.round(state.profit * 10) / 10, label, display: `£${state.profit.toFixed(1)}m · ${Math.round(finalShare * 100)}% share` };
+  recordResult(gameIdFromPath(location.pathname), result);
+  mountShare($("#feedback"), { emoji: "📱", title: "Platform Wars", ...result });
   $("#acts").innerHTML = "";
   $("#acts").appendChild(el("button", { class: "btn primary", onclick: () => location.reload() }, ["↻ Play again"]));
 }

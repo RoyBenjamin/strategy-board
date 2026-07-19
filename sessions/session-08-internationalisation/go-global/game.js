@@ -9,8 +9,11 @@
      3. Timing — enter now / wait / don't enter
    Answers are scored against an expert read explained from the evidence.     */
 
-import { $, el } from "../../../assets/js/ui.js";
+import { $, el, feedbackBlock, stamp } from "../../../assets/js/ui.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
+import { mountShare, initChallenge } from "../../../assets/js/share.js";
+import { recordResult } from "../../../assets/js/progress.js";
+import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
 mountHowTo({
   type: "framework",
@@ -24,6 +27,7 @@ mountHowTo({
   playingWell: "You can point at the specific evidence bullet that forced each answer — regulation forced the partner, service needs forced the presence, uncertainty made waiting valuable.",
   idea: "The <strong>integration–responsiveness framework + entry modes</strong> — there is no best way to go global; posture, vehicle and timing must each match the market's pressures, and mismatches (not markets) are what kill expansions.",
 });
+initChallenge();
 
 /* ---------- decision options ---------- */
 
@@ -202,8 +206,11 @@ function lockIn() {
 
   $("#case").querySelectorAll("button").forEach((b) => (b.disabled = true));
   const cls = pts >= 4 ? "good" : pts >= 2 ? "flat" : "bad";
-  $("#feedback").appendChild(el("div", { class: "feedback " + cls, html:
-    `<strong>${pts}/5 points</strong> — ${marks.join(" · ")}.<br><br><strong>The expert read:</strong> ${c.explain}` }));
+  $("#feedback").appendChild(feedbackBlock({
+    tone: cls,
+    verdict: `<strong>${pts}/5 points</strong> — ${marks.join(" · ")}.`,
+    why: `<strong>The expert read:</strong> ${c.explain}`,
+  }));
 
   const last = idx >= CASES.length - 1;
   $("#acts").appendChild(el("button", { class: "btn primary", onclick: () => (last ? finish() : next()) },
@@ -227,6 +234,11 @@ function finish() {
     `Final score <strong>${score}/${MAXPTS}</strong> (${pct}%) · posture ${dims.posture}/${CASES.length} · mode ${dims.mode}/${CASES.length} · timing ${dims.timing}/${CASES.length}.` }));
   $("#feedback").innerHTML = "";
   $("#feedback").appendChild(el("div", { class: "feedback " + (pct >= 80 ? "good" : pct >= 50 ? "flat" : "bad"), html: verdict }));
+  const label = pct >= 80 ? "Globally fluent" : pct >= 50 ? "Getting there" : "Map needs another look";
+  stamp($("#feedback").lastChild);
+  const result = { score, max: MAXPTS, label, display: `${score}/${MAXPTS}` };
+  recordResult(gameIdFromPath(location.pathname), result);
+  mountShare($("#feedback"), { emoji: "🌍", title: "Go Global", ...result });
   $("#acts").innerHTML = "";
   $("#acts").appendChild(el("button", { class: "btn primary", onclick: () => location.reload() }, ["↻ Play again"]));
   $("#progress").textContent = "Game over · 6 markets weighed";

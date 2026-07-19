@@ -6,6 +6,8 @@
    ============================================================ */
 
 import { el } from "./ui.js";
+import { getProgress } from "./progress.js";
+import { gameIdFromPath } from "./results-core.js";
 
 const TYPE_LABEL = { simulation: "Simulation", framework: "Framework", quiz: "Quiz" };
 
@@ -30,22 +32,25 @@ async function main() {
     return;
   }
 
-  let playable = 0;
+  const progress = getProgress();
+  let playable = 0, played = 0;
   data.sessions.forEach((session) => {
     const games = session.games || [];
     if (games.length) {
       games.forEach((g) => {
-        mount.appendChild(gameCard(g, session));
-        if (g.status !== "planned" && g.path) playable++;
+        mount.appendChild(gameCard(g, session, progress));
+        if (g.status !== "planned" && g.path) {
+          playable++;
+          if (progress[gameIdFromPath(g.path)]) played++;
+        }
       });
     } else {
       mount.appendChild(comingSoonCard(session));
     }
   });
 
-  // keep the hero stat honest as games are added
   const meta = document.querySelector(".hero__meta");
-  if (meta) meta.textContent = `${data.sessions.length} sessions · ${playable} games playable`;
+  if (meta) meta.textContent = `${playable} games playable` + (played ? ` · ${played} played` : "");
 }
 
 /** Session coordinate + topic, shown as an eyebrow on each card. */
@@ -56,7 +61,7 @@ function coord(session) {
   ]);
 }
 
-function gameCard(g, session) {
+function gameCard(g, session, progress) {
   const playable = g.status !== "planned" && g.path;
   const type = g.type || "";
   const card = el("article", { class: `card ${type} ${playable ? "playable" : "soon"}` });
@@ -70,6 +75,14 @@ function gameCard(g, session) {
   card.appendChild(coord(session));
   card.appendChild(el("h3", {}, [g.title]));
   card.appendChild(el("p", {}, [g.description || ""]));
+
+  const rec = playable ? progress[gameIdFromPath(g.path)] : null;
+  if (rec) {
+    card.appendChild(el("p", { class: "card__stamp" }, [
+      `✓ played ×${rec.plays}`,
+      rec.best && rec.best.d ? ` · best ${rec.best.d}` : "",
+    ]));
+  }
 
   const foot = el("div", { class: "card__foot" });
   if (playable) foot.appendChild(el("a", { class: "btn primary", href: g.path }, ["Play →"]));

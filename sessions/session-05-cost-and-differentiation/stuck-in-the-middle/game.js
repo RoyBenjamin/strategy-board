@@ -11,9 +11,12 @@
    "whiplash" penalty — chasing both engines at once thins the wedge and
    leaves you stuck in the middle.                                            */
 
-import { $, el, cssVar } from "../../../assets/js/ui.js";
+import { $, el, cssVar, feedbackBlock, stamp } from "../../../assets/js/ui.js";
 import { clamp, LineChart } from "../../../assets/js/sim.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
+import { recordResult } from "../../../assets/js/progress.js";
+import { initChallenge, mountShare } from "../../../assets/js/share.js";
+import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
 mountHowTo({
   type: "simulation",
@@ -27,6 +30,8 @@ mountHowTo({
   playingWell: "You chose a lane early, took the moves that deepen it (even when the other lane looked tempting), and your wedge grew while rivals' stalled.",
   idea: "The <strong>value stick &amp; generic strategies</strong> — advantage is a wide gap between WTP and cost, and the two ways of widening it pull against each other; straddling is how incumbents get squeezed.",
 });
+
+initChallenge();
 
 /* ---------- model ---------- */
 
@@ -290,12 +295,13 @@ function choose(move) {
     : `LATAM drifted premium (+2 WTP, +1.5 cost); JetSMART is still preparing its entry.`;
   const tone = q.you >= Math.max(q.latam, state.jet.active ? q.jet : 0) ? "good" : gap(state.you) < 14 ? "bad" : "flat";
   $("#feedback").innerHTML = "";
-  $("#feedback").appendChild(el("div", { class: "feedback " + tone, html:
-    `<strong>${move.t}.</strong> ${move.why}<br>` +
-    (notes.length ? notes.join("<br>") + "<br>" : "") +
-    `📊 Quarter result: your share <strong>${Math.round(sh.get(state.you) * 100)}%</strong>, ` +
-    `profit <strong>$${q.you.toFixed(1)}m</strong> (LATAM $${q.latam.toFixed(1)}m` +
-    (state.jet.active ? `, JetSMART $${q.jet.toFixed(1)}m` : "") + `). ${rivalNote}`,
+  $("#feedback").appendChild(feedbackBlock({
+    tone,
+    verdict:
+      `<strong>${move.t}.</strong> 📊 Your share <strong>${Math.round(sh.get(state.you) * 100)}%</strong>, ` +
+      `profit <strong>$${q.you.toFixed(1)}m</strong> (LATAM $${q.latam.toFixed(1)}m` +
+      (state.jet.active ? `, JetSMART $${q.jet.toFixed(1)}m` : "") + `).`,
+    why: move.why + (notes.length ? "<br>" + notes.join("<br>") : "") + "<br>" + rivalNote,
   }));
 
   $("#moves").innerHTML = "";
@@ -355,6 +361,12 @@ function finish() {
     `<strong>${title}</strong> ${body}<br>💰 Two-year profit table: ` +
     rank.map(([n, v], i) => `${i + 1}. ${n} $${v.toFixed(1)}m`).join(" · ") + ".",
   }));
+  const label = stuck ? "Stuck in the middle" : costLeader ? "Committed cost leader"
+    : differentiator ? "Clear differentiator" : "Coherent but unfinished";
+  stamp($("#feedback").lastChild);
+  const result = { score: Math.round(g), label, display: `wedge ${Math.round(g)}` };
+  recordResult(gameIdFromPath(location.pathname), result);
+  mountShare($("#feedback"), { emoji: "⚖️", title: "Stuck in the Middle?", ...result });
   $("#acts").innerHTML = "";
   $("#acts").appendChild(el("button", { class: "btn primary", onclick: () => location.reload() }, ["↻ Play again"]));
   $("#progress").textContent = "Game over · 8 quarters played";

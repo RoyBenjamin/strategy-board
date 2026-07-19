@@ -80,3 +80,37 @@ export function bar(parent) {
     span.style.background = scoreColor(pct);
   };
 }
+
+/** One-line verdict + collapsed "Why?" — the standard move/answer feedback. */
+export function feedbackBlock({ tone = "flat", verdict, why }) {
+  const box = el("div", { class: "feedback " + tone });
+  box.appendChild(el("p", { class: "feedback__verdict", html: verdict }));
+  if (why) {
+    box.appendChild(el("details", { class: "feedback__why" }, [
+      el("summary", {}, ["Why?"]),
+      el("div", { class: "feedback__why-body", html: why }),
+    ]));
+  }
+  return box;
+}
+
+/** Animate a number up to its final value (instant under reduced motion). */
+export function countUp(node, value, { duration = 700, format = (v) => String(Math.round(v)) } = {}) {
+  if (typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    node.textContent = format(value);
+    return;
+  }
+  const t0 = performance.now();
+  const tick = (t) => {
+    const p = Math.min(1, (t - t0) / duration);
+    node.textContent = format(value * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/** Land an element with a rubber-stamp settle. Returns the element. */
+export function stamp(node) {
+  node.classList.add("stamp-in");
+  return node;
+}

@@ -4,9 +4,12 @@
    the average price rises. Profit = (price - cost) * quantity.
    The rival follows a selectable strategy so the player can feel out move/countermove. */
 
-import { $, el, slider, cssVar } from "../../../assets/js/ui.js";
+import { $, el, slider, cssVar, feedbackBlock, stamp } from "../../../assets/js/ui.js";
 import { clamp, LineChart } from "../../../assets/js/sim.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
+import { mountShare, initChallenge } from "../../../assets/js/share.js";
+import { recordResult } from "../../../assets/js/progress.js";
+import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
 mountHowTo({
   type: "simulation",
@@ -20,6 +23,8 @@ mountHowTo({
   playingWell: "In mystery mode you design probes — cooperate, then undercut once, then forgive — and the responses tell you who you're facing before round six.",
   idea: "<strong>Competitive dynamics / the repeated prisoner's dilemma</strong> — your profit depends on the rival's response, so the real question isn't \"what price?\" but \"what will they do next round if I set it?\"",
 });
+
+initChallenge();
 
 const COST = 5;        // marginal cost (£)
 const PMIN = 5, PMAX = 20;
@@ -128,15 +133,18 @@ function guess(key) {
   const right = key === mysteryKey;
   const area = $("#guessArea");
   area.innerHTML = "";
-  area.appendChild(el("div", { class: "feedback " + (right ? "good" : "bad") }, [
-    el("strong", {}, [right ? "✅ Identified. " : `❌ It was ${truth.emoji} ${truth.name}. `]),
-    document.createTextNode(
-      (right
-        ? `You read the reaction function from behaviour alone — `
-        : `Compare the rounds where you undercut with what came next — `) +
-      `this is the session's real skill: predicting a competitor's response (the AMC logic — is the rival aware, motivated and capable of hitting back?) before you commit to a move. ` +
-      `Keep playing: the rival is now revealed, so test how you'd price against it knowingly.`),
-  ]));
+  const label = right ? `Identified ${truth.name} in ${history.length} rounds` : "Misread the rival";
+  area.appendChild(stamp(feedbackBlock({
+    tone: right ? "good" : "bad",
+    verdict: right ? `✅ <strong>Identified — ${truth.emoji} ${truth.name}.</strong>` : `❌ <strong>It was ${truth.emoji} ${truth.name}.</strong>`,
+    why:
+      (right ? "You read the reaction function from behaviour alone — " : "Compare the rounds where you undercut with what came next — ") +
+      "this is the session's real skill: predicting a competitor's response (the AMC logic — is the rival aware, motivated and capable of hitting back?) before you commit to a move. " +
+      "Keep playing: the rival is now revealed, so test how you'd price against it knowingly.",
+  })));
+  const result = { score: right ? Math.max(1, 100 - history.length) : 0, label, display: right ? `in ${history.length} rounds` : "misread" };
+  recordResult(gameIdFromPath(location.pathname), result);
+  mountShare(area, { emoji: "⚔️", title: "Price War — Mystery rival", ...result });
   syncPicker();
 }
 

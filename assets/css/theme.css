@@ -234,6 +234,11 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); line-height: 1.08; 
 .card.soon .card__icon { filter: grayscale(1); opacity: 0.55; }
 .card.soon h3 { color: var(--ink-soft); }
 
+.card p.card__stamp {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em;
+  color: var(--good); margin: 0 0 10px; flex: initial;
+}
+
 /* ====================== BUTTONS ============================= */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
@@ -283,35 +288,59 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); line-height: 1.08; 
 .row { display: flex; gap: 22px; flex-wrap: wrap; }
 .col { flex: 1; min-width: 260px; }
 
-/* ---------- how-to-play card (mounted by assets/js/howto.js) ----------
-   Compact instructions shown before every game. The accent colour is the
-   game's type spot-colour, passed as --type by the component. */
-.howto { border-left: 4px solid var(--type, var(--ink)); padding: 20px 24px 18px; }
-.howto__head { margin-bottom: 4px; }
-.howto__eyebrow { display: block; color: var(--type, var(--muted)); margin-bottom: 6px; }
-.howto__goal { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
-.howto__steps {
+/* ---------- mission strip (mounted by assets/js/howto.js) ----------
+   The goal is always visible; steps + the strategy idea live in a
+   collapsed "How to play" so the first decision is above the fold. */
+.mission {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--type, var(--ink));
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  margin: 18px 0;
+}
+.mission__goal {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.mission__label {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--type, var(--muted));
+  margin-right: 10px; white-space: nowrap;
+}
+.mission__how { margin-top: 6px; }
+.mission__how summary {
+  cursor: pointer; display: inline-block;
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.mission__how summary:hover { color: var(--ink); }
+.mission__how[open] { padding-bottom: 6px; }
+.mission__steps {
   list-style: none; counter-reset: step;
-  margin: 14px 0 0; padding: 0;
+  margin: 12px 0 0; padding: 0;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 10px 22px;
 }
-.howto__steps li {
+.mission__steps li {
   counter-increment: step;
   position: relative; padding-left: 30px;
   font-size: 15px; line-height: 1.45; color: var(--ink-soft);
 }
-.howto__steps li::before {
+.mission__steps li::before {
   content: "0" counter(step);
   position: absolute; left: 0; top: 2px;
   font-family: var(--mono); font-size: 11.5px; font-weight: 600;
   color: var(--type, var(--muted)); letter-spacing: 0.04em;
 }
-.howto__steps .kbd { font-size: 11.5px; padding: 0 5px; }
-.howto__foot { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 12px; }
-.howto__note { margin: 0 0 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
-.howto__note:last-child { margin-bottom: 0; }
-.howto__note strong { font-family: var(--display); font-size: 13.5px; color: var(--ink); }
+.mission__steps .kbd { font-size: 11.5px; padding: 0 5px; }
+.mission__note { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+.mission__note strong { font-family: var(--display); font-size: 13.5px; color: var(--ink); }
 
 /* ---------- debrief reflection block ---------- */
 .reflect { border-top: 1px dashed var(--rule); margin-top: 18px; padding-top: 14px; }
@@ -373,6 +402,12 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var
 }
 .q-option:hover { border-color: var(--ink); }
 .q-option.correct { border-color: var(--good); background: rgba(14,107,87,0.10); }
+@keyframes tick-in {
+  0%   { background: var(--paper-3); }
+  55%  { background: rgba(14, 107, 87, 0.24); }
+  100% { background: rgba(14, 107, 87, 0.10); }
+}
+.q-option.correct { animation: tick-in 0.4s ease; }
 .q-option.wrong   { border-color: var(--bad);  background: rgba(178,58,46,0.10); }
 .q-option:disabled { cursor: default; }
 .feedback {
@@ -381,6 +416,65 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var
 }
 .feedback.good { border-left-color: var(--good); }
 .feedback.bad  { border-left-color: var(--bad); }
+.feedback.flat { border-left-color: var(--rule); }
+.feedback__verdict { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.feedback__why { margin-top: 8px; }
+.feedback__why summary {
+  cursor: pointer; font-family: var(--mono); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.feedback__why summary:hover { color: var(--ink); }
+.feedback__why-body { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+
+/* ---------- delight: verdict stamp + hero reveal ---------- */
+@keyframes stamp-in {
+  0%   { transform: scale(1.5) rotate(-6deg); opacity: 0; }
+  55%  { transform: scale(0.97) rotate(1.2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.stamp-in { animation: stamp-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.35) backwards; }
+
+@keyframes cell-in { from { opacity: 0; transform: translateY(8px); } }
+.payoff .cell { animation: cell-in 0.5s ease backwards; }
+.payoff .cell:nth-child(1) { animation-delay: 0.05s; }
+.payoff .cell:nth-child(2) { animation-delay: 0.30s; }  /* the win cell lands last */
+.payoff .cell:nth-child(3) { animation-delay: 0.13s; }
+.payoff .cell:nth-child(4) { animation-delay: 0.21s; }
+
+/* ---------- challenge banner + share card (share.js) ---------- */
+.challenge-banner {
+  display: flex; align-items: baseline; gap: 10px;
+  background: var(--paper-3); border: 1px solid var(--ink);
+  border-left: 4px solid var(--simulation);
+  border-radius: var(--radius);
+  padding: 10px 14px; margin: 14px 0 0;
+}
+.challenge-banner__icon { font-size: 18px; }
+.challenge-banner__text { margin: 0; font-size: 15px; }
+.challenge-banner__x {
+  margin-left: auto; background: none; border: 0; cursor: pointer;
+  font-size: 18px; line-height: 1; color: var(--muted); padding: 2px 6px;
+}
+.challenge-banner__x:hover { color: var(--ink); }
+
+.share-card {
+  border: 1.5px dashed var(--ink); border-radius: var(--radius);
+  background: var(--paper-3);
+  padding: 14px 16px; margin-top: 14px;
+}
+.share-card__eyebrow {
+  margin: 0 0 4px; font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.share-card__line { margin: 0 0 10px; font-size: 15.5px; }
+.share-card__vs { margin: 0 0 10px; font-family: var(--mono); font-size: 13px; }
+.share-card__vs.good { color: var(--good); }
+.share-card__vs.bad { color: var(--bad); }
+.share-card__acts { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.share-card__fallback {
+  width: 100%; font-family: var(--mono); font-size: 12px;
+  border: 1px solid var(--rule); border-radius: 2px; padding: 8px; background: var(--paper-2);
+}
 
 /* ====================== FOOTER ============================= */
 .site-footer {

@@ -8,9 +8,12 @@
    often negative: the winner's curse. As n and noise rise, discipline = shade more,
    walk from hot auctions, and ally when value is uncertain.                          */
 
-import { $, el, slider, fmt, cssVar } from "../../../assets/js/ui.js";
+import { $, el, slider, fmt, cssVar, feedbackBlock, stamp } from "../../../assets/js/ui.js";
 import { clamp, LineChart } from "../../../assets/js/sim.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
+import { recordResult } from "../../../assets/js/progress.js";
+import { initChallenge, mountShare } from "../../../assets/js/share.js";
+import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
 mountHowTo({
   type: "simulation",
@@ -24,6 +27,8 @@ mountHowTo({
   playingWell: "Your win-rate is low but the deals you do win make money — and you ally when value is most uncertain.",
   idea: "The <strong>winner's curse</strong> in common-value auctions — the winning bidder is usually the one who most over-estimated the target, so winning and overpaying are often the same event.",
 });
+
+initChallenge();
 
 const SYNERGIES = [
   "Cost synergies", "Revenue synergies", "Scale economies",
@@ -233,6 +238,12 @@ function finish() {
   }
   $("#reveal").className = "reveal " + cls;
   $("#reveal").innerHTML = verdict;
+  stamp($("#reveal"));
+  const label = total >= 25 && cursedCount <= 1 ? "Disciplined acquirer"
+    : total < 0 || cursedCount >= 3 ? "Serial overpayer" : "Mixed record";
+  const result = { score: Math.round(total), label, display: `£${Math.round(total)}m` };
+  recordResult(gameIdFromPath(location.pathname), result);
+  mountShare($("#acts"), { emoji: "💸", title: "Winner's Curse", ...result });
   $("#progress").textContent = `Game over · ${ROUNDS.length} targets · win rate ${bids ? Math.round((wins / bids) * 100) : 0}%.`;
   $("#acts").appendChild(el("button", { class: "btn primary", onclick: restart }, ["↻ Play again"]));
 }

@@ -9,8 +9,11 @@
    Adjacent uncertainty levels earn partial credit; feedback explains the
    signals that force each answer.                                            */
 
-import { $, el } from "../../../assets/js/ui.js";
+import { $, el, feedbackBlock, stamp } from "../../../assets/js/ui.js";
 import { mountHowTo } from "../../../assets/js/howto.js";
+import { mountShare, initChallenge } from "../../../assets/js/share.js";
+import { recordResult } from "../../../assets/js/progress.js";
+import { gameIdFromPath } from "../../../assets/js/results-core.js";
 
 mountHowTo({
   type: "framework",
@@ -24,6 +27,7 @@ mountHowTo({
   playingWell: "You diagnose before you strategise — and you can name the signal that ruled each style out, not just the one that ruled it in.",
   idea: "<strong>Match the strategy style to the environment</strong> — there is no universally right way to do strategy; planning in chaos and improvising in stability are both expensive mistakes.",
 });
+initChallenge();
 
 /* ---------- options ---------- */
 
@@ -184,8 +188,11 @@ function lockIn() {
 
   $("#case").querySelectorAll("button").forEach((b) => (b.disabled = true));
   const cls = pts >= 3 ? "good" : pts >= 2 ? "flat" : "bad";
-  $("#feedback").appendChild(el("div", { class: "feedback " + cls, html:
-    `<strong>${pts}/4 points</strong> — ${marks.join(" · ")}.<br><br><strong>The expert diagnosis:</strong> ${c.explain}` }));
+  $("#feedback").appendChild(feedbackBlock({
+    tone: cls,
+    verdict: `<strong>${pts}/4 points</strong> — ${marks.join(" · ")}.`,
+    why: `<strong>The expert diagnosis:</strong> ${c.explain}`,
+  }));
 
   const last = idx >= CASES.length - 1;
   $("#acts").appendChild(el("button", { class: "btn primary", onclick: () => (last ? finish() : next()) },
@@ -207,6 +214,11 @@ function finish() {
     `Final score <strong>${score}/${MAXPTS}</strong> (${pct}%) · uncertainty levels ${dims.level}/${CASES.length} · styles ${dims.style}/${CASES.length}.` }));
   $("#feedback").innerHTML = "";
   $("#feedback").appendChild(el("div", { class: "feedback " + (pct >= 80 ? "good" : pct >= 50 ? "flat" : "bad"), html: verdict }));
+  const label = pct >= 80 ? "Environment reader" : pct >= 50 ? "Getting there" : "One playbook, six worlds";
+  stamp($("#feedback").lastChild);
+  const result = { score, max: MAXPTS, label, display: `${score}/${MAXPTS}` };
+  recordResult(gameIdFromPath(location.pathname), result);
+  mountShare($("#feedback"), { emoji: "🧭", title: "Strategy Compass", ...result });
   $("#acts").innerHTML = "";
   $("#acts").appendChild(el("button", { class: "btn primary", onclick: () => location.reload() }, ["↻ Play again"]));
   $("#progress").textContent = "Game over · 6 environments diagnosed";
