@@ -83,7 +83,7 @@ verdict/end screen, no mechanics changed):
 | Game | Result moment | score/max | label |
 |---|---|---|---|
 | Five Forces | challenge verdict | caseScore/40 | verdict tier |
-| Price War | mystery-rival guess | right?1:0/1 + profit gap | "Identified <rival> in N rounds" / "Misread the rival" |
+| Price War | mystery-rival guess | speed: 100 − probing rounds, misread 0 (no max) | "Identified <rival> in N rounds" / "Misread the rival" |
 | VRIO Scenarios | quiz results (via `quiz.js` `onFinish`) | score/10 | verdict tier |
 | Stuck in the Middle | 8-quarter verdict | wedge | verdict title |
 | Portfolio Architect | end verdict | score/MAXPTS | verdict title |

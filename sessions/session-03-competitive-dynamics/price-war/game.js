@@ -142,7 +142,7 @@ function guess(key) {
       "this is the session's real skill: predicting a competitor's response (the AMC logic — is the rival aware, motivated and capable of hitting back?) before you commit to a move. " +
       "Keep playing: the rival is now revealed, so test how you'd price against it knowingly.",
   })));
-  const result = { score: right ? 1 : 0, max: 1, label, display: right ? "identified" : "misread" };
+  const result = { score: right ? Math.max(1, 100 - history.length) : 0, label, display: right ? `in ${history.length} rounds` : "misread" };
   recordResult(gameIdFromPath(location.pathname), result);
   mountShare(area, { emoji: "⚔️", title: "Price War — Mystery rival", ...result });
   syncPicker();
