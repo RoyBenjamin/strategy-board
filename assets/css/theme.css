@@ -476,6 +476,16 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var
   border: 1px solid var(--rule); border-radius: 2px; padding: 8px; background: var(--paper-2);
 }
 
+/* ---------- author byline (byline.js) ---------- */
+.byline {
+  border-top: 1px solid var(--rule);
+  margin-top: 40px;
+  padding: 14px 0 4px;
+  display: flex; gap: 18px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted);
+}
+.byline a { color: var(--ink); }
+
 /* ====================== FOOTER ============================= */
 .site-footer {
   border-top: 2px solid var(--ink);

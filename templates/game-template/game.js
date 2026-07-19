@@ -8,6 +8,7 @@ import { mountHowTo } from "../../../assets/js/howto.js";
 import { mountShare, initChallenge } from "../../../assets/js/share.js";
 import { recordResult } from "../../../assets/js/progress.js";
 import { gameIdFromPath } from "../../../assets/js/results-core.js";
+import { mountByline } from "../../../assets/js/byline.js";
 // import { clamp, lerp, LineChart } from "../../../assets/js/sim.js";   // for simulations
 // import { runQuiz } from "../../../assets/js/quiz.js";                 // for quizzes
 
@@ -29,6 +30,8 @@ mountHowTo({
 // Shows a dismissible banner if this page was opened via a classmate's
 // challenge link (URL hash #c=...). No-ops otherwise.
 initChallenge();
+
+mountByline();
 
 const app = $("#app");
 
