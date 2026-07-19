@@ -58,7 +58,7 @@ game pages, so every game page needs its own):
 ### 3. Share on LinkedIn + README author block
 
 - `share.js` `mountShare`: next to "📋 Copy challenge", add an anchor styled as a `.btn ghost` —
-  `in Share on LinkedIn` — pointing at
+  `Share on LinkedIn` — pointing at
   `https://www.linkedin.com/sharing/share-offsite/?url=<encodeURIComponent(challengeUrl)>`,
   `target="_blank" rel="noopener"`. LinkedIn renders the unfurl from §2's meta; no text is passed
   (LinkedIn ignores it).

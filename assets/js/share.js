@@ -84,7 +84,7 @@ export function mountShare(mount, { emoji, title, label, score, max, display }) 
     class: "btn ghost",
     href: "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url),
     target: "_blank", rel: "noopener",
-  }, ["in Share on LinkedIn"]);
+  }, ["Share on LinkedIn"]);
   card.appendChild(el("div", { class: "share-card__acts" }, [btn, linkedin, fallback]));
   mount.appendChild(card);
   return card;
