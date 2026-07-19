@@ -106,9 +106,9 @@ A session with an empty `games: []` array automatically shows a "coming soon" ca
   to play"; steps accept inline HTML for `.kbd` key hints.
 - **`sim.js`** — `clamp`, `lerp`, and `LineChart` (a small canvas chart, no external lib). Use for
   decision simulations that plot something over rounds/time.
-- **`quiz.js`** — `runQuiz(mount, questions)`. Feed an array of `{prompt, options, answer, explain}`
+- **`quiz.js`** — `runQuiz(mount, questions, { share: { emoji, title } })`. Feed an array of `{prompt, options, answer, explain}`
   (plus an optional `tag` per question — when present, the results screen adds a per-tag breakdown
-  and names the weakest topic). Handles rendering, scoring, feedback and a results screen.
+  and names the weakest topic). When `share` is passed, the engine handles `initChallenge`, `recordResult` and `mountShare` on the results screen itself. Handles rendering, scoring, feedback and a results screen.
 - **`results-core.js`** — pure logic, no DOM/storage/network: `gameIdFromPath(pathname)`,
   `encodeChallenge`/`decodeChallenge` (versioned `{v:1, g, l, s, m?}` payload, base64url), `beats(a, b)`
   and `bestOf(a, b)` (ties go to the challenger / the earlier achievement). Unit-tested.

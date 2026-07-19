@@ -22,7 +22,7 @@ import { $, el, slider, bar, scoreColor, feedbackBlock } from "../../../assets/j
 import { clamp, LineChart } from "../../../assets/js/sim.js"; // simulations
 import { runQuiz } from "../../../assets/js/quiz.js";          // quizzes
 ```
-- **Quiz?** Just write a `questions` array and call `runQuiz(...)` — see
+- **Quiz?** Just write a `questions` array and call `runQuiz(...)` with `{ share: { emoji, title } }` (the engine handles sharing automatically) — see
   `sessions/session-04-resources-capabilities/vrio-quiz/game.js`.
 - **Simulation?** Use `LineChart` to plot outcomes over rounds — see the Price War game.
 - **Framework?** Wire `slider()` inputs to a live score/`bar()` — see the Five Forces game.
@@ -60,7 +60,7 @@ mountShare($("#feedback"), { emoji: "🎲", title: "Your Game", ...result });
 `recordResult` stores the personal best in `localStorage` (the hub reads it back for the `✓ played`
 stamp) and no-ops silently if storage is unavailable; `mountShare` renders the "Copy challenge" card
 and needs an existing container element on the page (e.g. your game's `#feedback` div or equivalent
-end-screen element). See `templates/game-template/game.js` for the wiring, or
+end-screen element). **For quizzes, pass `{ share: { emoji, title } }` to `runQuiz()` instead** — the engine wires these automatically. See `templates/game-template/game.js` for the wiring, or
 any shipped game (e.g. `sessions/session-02-competitive-analysis/five-forces/game.js`) for it in use.
 
 ## 4. Register it on the hub
