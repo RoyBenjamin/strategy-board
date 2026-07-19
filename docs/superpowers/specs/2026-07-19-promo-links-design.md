@@ -16,10 +16,15 @@ as public portfolio proof. Decisions taken with Roy:
   preview cards.
 - **Links:** LinkedIn `https://www.linkedin.com/in/roy-b/` · GitHub `https://github.com/RoyBenjamin/strategy-board` (post-rename).
 
-## Inputs required before implementation
+## Resolved inputs
 
-- `PROD_URL` — the production domain of the deployed site (needed for absolute `og:image`/`og:url`
-  values). Roy supplies it at spec review; nothing else depends on it.
+- `PROD_URL` = `https://play-strategy.roybenjamin.com` — Roy owns roybenjamin.com (hosted off-Vercel),
+  so the site gets a **subdomain**: added to the Vercel `strategy` project + one CNAME at Roy's DNS
+  provider. A path under the root domain (`roybenjamin.com/play-strategy`) was considered and
+  rejected: it would require the root domain's host to reverse-proxy, or migrating the personal
+  site to Vercel — revisit only if that migration ever happens.
+- Current deployment URL (`https://strategy-beta-ten.vercel.app`) keeps working; the custom domain
+  becomes canonical in `og:url`.
 
 ## Design
 
@@ -75,6 +80,14 @@ Order matters; each step verified before the next:
 5. Enable secret scanning **push protection** (scanning itself is automatic on public repos).
 6. Verify Vercel still deploys (its GitHub integration tracks the repo ID across renames) and that
    the site is unchanged.
+
+### 5. Custom domain (user-assisted)
+
+- In the Vercel dashboard: project `strategy` → Settings → Domains → add
+  `play-strategy.roybenjamin.com`; Vercel displays the CNAME target.
+- Roy adds that CNAME at roybenjamin.com's DNS provider.
+- Verified with `curl -sI https://play-strategy.roybenjamin.com` once propagated. The PR can merge
+  before propagation completes — og tags are inert strings until then.
 
 ## Error handling
 
