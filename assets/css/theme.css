@@ -486,6 +486,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted);
 }
 .byline a { color: var(--ink); }
+.byline > * + *::before { content: "· "; color: var(--muted); }
 
 /* ====================== FOOTER ============================= */
 .site-footer {
